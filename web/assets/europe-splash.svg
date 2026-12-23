@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="city" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b666b"/><stop offset="1" stop-color="#0b3944"/></linearGradient><linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#144751" stop-opacity="0"/><stop offset="1" stop-color="#123e48"/></linearGradient></defs>
+<!-- Quiet atlas contours and compass geometry -->
+<g fill="none" stroke="#8bd0c3" stroke-width="1.5" opacity=".15"><ellipse cx="600" cy="200" rx="480" ry="180"/><ellipse cx="600" cy="200" rx="410" ry="153"/><ellipse cx="600" cy="200" rx="335" ry="125"/><path d="M600 15q-160 185 0 365m0-365q160 185 0 365M120 200h960M250 115q350 90 700 0M250 285q350-90 700 0"/></g>
+<g fill="none" stroke="#e9b86b" stroke-width="2.5" stroke-dasharray="4 12" opacity=".72"><path d="M25 330Q180 80 350 238T665 190T1000 260Q1100 300 1175 115"/></g><g fill="#e9b86b"><circle cx="25" cy="330" r="5"/><circle cx="350" cy="238" r="5"/><circle cx="665" cy="190" r="5"/><circle cx="1000" cy="260" r="5"/><circle cx="1175" cy="115" r="5"/></g>
+<g fill="url(#city)" stroke="#82b7af" stroke-width="1.7" stroke-linejoin="round">
+<!-- Paris, London -->
+<path d="M36 405h111l-32-53-16-70-11-104h-12L65 282l-16 70-18 50h14l26-38h26l25 41M58 327h61M70 282h34M77 253h20M82 153v24"/>
+<path d="M158 405V265h19v-38h18v-75l13-27 13 27v75h18v38h19v140zM188 277h40v42h-40zM192 287h32m-16-9v44"/>
+<circle cx="208" cy="239" r="17" fill="#d4ae6e" stroke="#d4ae6e"/><path d="M208 229v10l7 5" fill="none" stroke="#103b3b" stroke-width="2.5"/>
+<!-- Roman colosseum, Florentine dome -->
+<path d="M275 401V320l36-20 112 4v97zM284 320h128M284 345h126M285 370h126"/>
+<g fill="#103b3b"><path d="M293 338v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zM294 364v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zM294 394v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9zm28 0v-9a7 7 0 0114 0v9z"/></g>
+<path d="M426 405v-83h31q0-67 70-88 70 21 70 88h34v83zM454 323h145M528 234v-34m-10 7h20M484 319q0-47 43-85 45 39 45 85M460 374h134"/>
+<!-- Venetian tower and central European roofs -->
+<path d="M651 404V287h15v-22h-13l30-54 30 54h-13v22h15v117zM672 286h22v45h-22zM738 405v-89l30-28 30 28v89zM799 405V290l28-28 28 28v115zM860 405V305l25-36 25 36v100z"/>
+<!-- Barcelona spires, eastern European dome -->
+<path d="M920 406v-94l18-45 18 45v94zm42 0V282l19-58 19 58v124zm42 0v-95l18-45 18 45v95zM945 322h10m20-30h12m30 30h10"/>
+<path d="M1050 407V346h32v-40h-10q6-23 32-48 24 24 32 48h-10v40h35v61zM1104 258v-21m-9 6h18M1090 346h30M1085 374h40"/>
+</g>
+<path d="M0 405Q230 382 400 414t400-4 400-5v75H0z" fill="#0a303b"/><path d="M0 417Q220 407 420 430t400-3 380-5" fill="none" stroke="#36696c" opacity=".65"/><path d="M0 446Q210 431 430 451t400-2 370-4" fill="none" stroke="#e7b66b" opacity=".35"/><rect y="397" width="1200" height="83" fill="url(#base)"/>
+</svg>
