@@ -1,6 +1,6 @@
 # CityVia — European travel guide
 
-**Version 1.7 · 23 December 2026**
+**Version 1.7.1 · 23 December 2026**
 
 CityVia is a free multilingual progressive web application (PWA) for exploring Europe, with particular attention to Italy. No account or payment is required by the app. It has a catalogue of 110,085 populated locations (20,368 in Italy), 2,995 structured points of interest in 133 cities, 751 photo-credit records, maps, gastronomy, restaurants, accommodation, parking, verified accessibility information, operator fare cards and a 22-currency EUR converter.
 
@@ -12,7 +12,7 @@ CityVia is a free multilingual progressive web application (PWA) for exploring E
 - Optional browser-permitted geolocation, manual city search, favourites and downloadable local itinerary.
 - Local currency and EUR equivalents with dated reference exchange rates.
 - Offline cached text catalogue and favourites; live maps, photos, rates and routing require a connection.
-- Walking/driving route estimates through OSRM when available; current public transport schedules via external official planners.
+- Walking/driving route estimates through OSRM when available; public transport journeys via Transitous with source-linked stops and times and external official planner fallback (confirm before travel).
 - Source-linked admission and disability/accessibility information; unknown benefits are not asserted as confirmed.
 
 ## Run locally
@@ -30,7 +30,7 @@ Open http://localhost:5173/ in a browser. The build assembles the editable `web/
 ## Project structure
 
 - `web/`: interface, JavaScript modules, catalogue, styles, manifest, icon, attribution and legal pages.
-- `worker/api.js`: limited, user-initiated external requests for places, rates and walking/driving routes.
+- `worker/api.js`: limited, user-initiated external requests for places, rates and walking/driving/public transport routes, with a conservative Transitous throttle.
 - `build_worker.py`, `preview.mjs`, `test.mjs`: reproducible build, local preview and validation.
 - Data preparation scripts and raw public-source snapshots are included; the published catalogue is directly editable and already built into `web/`.
 

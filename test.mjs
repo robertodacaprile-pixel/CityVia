@@ -56,7 +56,7 @@ assert((await get('/currency.js')).ok);
 console.log('Currency: 22 dated rates, both directions, explicit price parsing and unknown/missing currency: OK.');
 const manifest=await(await get('/manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');assert(manifest.icons.some(i=>i.sizes==='512x512'&&i.purpose.includes('maskable')));
 for(const p of ['/assets/logo.svg','/assets/europe-splash.svg','/assets/icon-180.png','/assets/icon-192.png','/assets/icon-512.png'])assert((await get(p)).ok,p);
-const home=await(await get('/')).text();assert(home.includes('CityVia 1.7')&&home.includes('launchScreen')&&home.includes('/assets/icon-180.png')&&home.includes('fxCode'));console.log('Branding: splash, standalone PWA manifest, optimized icons, launch fallback and preserved converter: OK.');
+const home=await(await get('/')).text();assert(home.includes('CityVia 1.7.1')&&home.includes('launchScreen')&&home.includes('/assets/icon-180.png')&&home.includes('fxCode'));console.log('Branding: splash, standalone PWA manifest, optimized icons, launch fallback and preserved converter: OK.');
 const geoNodes=new Map();
 const geoNode=id=>{if(!geoNodes.has(id))geoNodes.set(id,{textContent:'',value:'',checked:true,disabled:false,dataset:{},onclick:null,onchange:null});return geoNodes.get(id)}
 let gpsRequests=[],storage=new Map(),placed=null,centred=null,resolveAtlas,selected=0;
@@ -89,9 +89,25 @@ assert.equal((await get('/api/route?from=45,13&to=45,13&mode=CAR&time=invalid'))
 let trans=await(await get('/api/route?from=45,13&to=45,13&mode=TRANSIT')).json();assert(trans.external&&!trans.itineraries.length);
 let source=fs.readFileSync('worker/api.js','utf8');let routeCtx=vm.createContext({URL,URLSearchParams,Date,Math,Number,Response,AbortController,setTimeout,clearTimeout,fetch:async(url)=>{assert(url.startsWith('https://routing.openstreetmap.de/routed-foot/'));return {ok:true,json:async()=>({code:'Ok',routes:[{duration:900,distance:1350,geometry:'abc',legs:[{steps:[{name:'Via San Nicolò',distance:100,maneuver:{type:'turn',modifier:'left'}}]}]}]})}}});
 vm.runInContext(source,routeCtx);let x=await vm.runInContext('route(new URL("https://cityvia.test/api/route?from=45.64953,13.77678&to=45.6414,13.7732&mode=WALK&time=2026-12-23T12%3A00%3A00Z"))',routeCtx);assert.equal(x.itineraries[0].startTime,'2026-12-23T12:00:00.000Z');assert.equal(x.itineraries[0].endTime,'2026-12-23T12:15:00.000Z');assert.equal(x.itineraries[0].legs[0].steps[0].relativeDirection,'turn:left');
-let sw=await(await get('/sw.js')).text();assert(sw.includes('/cities.json?v=12')&&sw.includes('/trip-tools.js?v=12'));
-assert.equal((await get('/')).headers.get('Cache-Control'),'no-cache');assert.equal((await get('/app.js?v=12')).headers.get('Cache-Control'),'public, max-age=86400, immutable');assert((await get('/')).headers.get('Permissions-Policy').includes('geolocation=(self)'));
+// Public transport validation, retry limits, stale results and fare data (mock provider, no network).
+let requests=0;
+const now=new Date(Date.now()+10*60000).toISOString(),start=new Date(Date.parse(now)+15*60000).toISOString(),end=new Date(Date.parse(start)+27*60000).toISOString();
+const legs=[{mode:'WALK',duration:120,from:{name:'START'},to:{name:'A'}},{mode:'BUS',duration:1500,routeShortName:'64',from:{name:'A',departure:start},to:{name:'B',arrival:end}}];
+const good={duration:1620,startTime:start,endTime:end,legs,fares:[{amount:1.5,currency:'EUR'}]};
+const stale={...good,startTime:'2026-01-01T10:00:00Z',endTime:'2026-01-01T11:00:00Z'};
+let transitCtx=vm.createContext({URL,URLSearchParams,Date,Math,Number,Response,AbortController,setTimeout,clearTimeout,fetch:async(url,options)=>{requests++;assert(url.startsWith('https://api.transitous.org/api/v5/plan?'));assert(options.headers['User-Agent'].includes('CityVia'));assert.equal(new URL(url).searchParams.get('time'),now);return {ok:true,json:async()=>({itineraries:[stale,good]})}}});
+vm.runInContext(source,transitCtx);transitCtx.time=now;transitCtx.stale=stale;
+const transitCall='publicTransit([45.65,13.77],[45.7,13.71],time)';
+let journey=await vm.runInContext(transitCall,transitCtx);assert.equal(journey.itineraries.length,1);assert.equal(journey.itineraries[0].legs[1].route,'64');assert.equal(journey.itineraries[0].fares[0].amount,1.5);assert.equal(journey.itineraries[0].startTime,start);assert.equal(requests,1);
+let limited=await vm.runInContext(transitCall,transitCtx);assert(limited.external);assert.equal(requests,1);
+assert(vm.runInContext('transitResult({itineraries:[stale]},time).external',transitCtx));
+assert(home.includes('https://transitous.org/sources/'));
+const privacy=await(await get('/privacy.html')).text();assert(privacy.includes('Transitous'));
+assert(fs.readFileSync('web/app.js','utf8').includes('transitEstimate'));
+console.log('Transitous: mocked itinerary, stale rejection, departure window, manual throttle, fare and privacy attribution: OK.');
+let sw=await(await get('/sw.js')).text();assert(sw.includes('/cities.json?v=13')&&sw.includes('/trip-tools.js?v=13'));
+assert.equal((await get('/')).headers.get('Cache-Control'),'no-cache');assert.equal((await get('/app.js?v=13')).headers.get('Cache-Control'),'public, max-age=86400, immutable');assert((await get('/')).headers.get('Permissions-Policy').includes('geolocation=(self)'));
 let citySet=new Set();for(let c of cities){assert(typeof c[0]==='string'&&c[0].length&&/^[A-Z]{2}$/.test(c[1]));assert(Number.isFinite(c[2])&&Math.abs(c[2])<=90&&Number.isFinite(c[3])&&Math.abs(c[3])<=180);let id=c.slice(0,4).join('|');assert(!citySet.has(id));citySet.add(id)}
 for(let [city,points] of Object.entries(extra))for(let p of points){assert(p[0]&&p[1]);assert(Number.isFinite(p[2])&&Math.abs(p[2])<=90&&Number.isFinite(p[3])&&Math.abs(p[3])<=180)}
 for(let p of Object.values(photos)){assert(p.photo.startsWith('https://'));assert(p.attribution.license&&p.attribution.fileUrl.startsWith('https://'))}
-console.log('QA 1.7: multilingual summaries, verified fares, itinerary ordering, API invalid input, explicit transit handoff, estimated route timestamps/geometry, offline atlas cache, update freshness, 110085 unique atlas rows, 2995 POIs, 751 photo credits: OK.');
+console.log('QA 1.7: multilingual summaries, verified fares, itinerary ordering, API invalid input, transit with explicit fallback, estimated route timestamps/geometry, offline atlas cache, update freshness, 110085 unique atlas rows, 2995 POIs, 751 photo credits: OK.');
