@@ -1,4 +1,4 @@
-const UA='CityVia/1.7 (https://cityvia.roberto-dacaprile.chatgpt.site/)';
+const UA='CityVia/1.7.1 (https://cityvia.roberto-dacaprile.chatgpt.site/)';
 class InputError extends Error{}
 const langs=new Set(['it','en','de','es','fr']);
 const reply=(obj,status=200,cache='no-store')=>new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':cache,'X-Content-Type-Options':'nosniff'}});
@@ -9,11 +9,29 @@ const queryKind={sights:'nwr(around:R,LAT,LON)[tourism~"^(attraction|museum|gall
 async function places(u){let [lat,lon]=coord(u.searchParams.get('center'));let cat=u.searchParams.get('cat');if(!Object.hasOwn(queryKind,cat))throw new InputError('Invalid category');let r=cat==='sights'||cat==='things'?3200:2200;let q='[out:json][timeout:16];('+queryKind[cat].replaceAll('LAT',lat).replaceAll('LON',lon).replaceAll('R',r)+');out center 120;';let raw=await upstream('https://overpass.private.coffee/api/interpreter?'+new URLSearchParams({data:q}),{},17000);if(!Array.isArray(raw.elements))throw Error('Missing POI data');
  let dist=(p)=>Math.hypot((p.lat-lat)*111,(p.lon-lon)*111*Math.cos(lat*Math.PI/180));
  let p=(raw.elements||[]).map(el=>{let t=el.tags||{},pos=el.center||el;let name=t.name||t['name:it']||t['name:en']||(cat==='parking'?t.operator||t.parking||'Parking':null);if(!name||!Number.isFinite(pos.lat)||!Number.isFinite(pos.lon))return null;if(t.access==='private'||t.access==='no')return null;return {id:el.type+'/'+el.id,name,lat:pos.lat,lon:pos.lon,kind:t.tourism||t.historic||t.leisure||t.amenity||t.railway,website:t.website||t['contact:website']||'',phone:t.phone||t['contact:phone']||'',email:t.email||t['contact:email']||'',address:[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' '),wheelchair:t.wheelchair||'',fee:t.fee||'',charge:t.charge||'',price:t.price||t['price:range']||'',cuisine:t.cuisine||'',hours:t.opening_hours||'',capacity:t.capacity||'',disabledSpaces:t['capacity:disabled']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id, dataDate:raw.osm3s?.timestamp_osm_base?.slice(0,10)||'',description:t.description||'',check:'check'} }).filter(Boolean).sort((a,b)=>dist(a)-dist(b));let seen=new Set();p=p.filter(x=>{let k=x.name.toLowerCase()+'|'+x.lat.toFixed(4)+'|'+x.lon.toFixed(4);if(seen.has(k))return false;seen.add(k);return true});return {places:p.slice(0,55),source:'OpenStreetMap / Overpass',updated:raw.osm3s?.timestamp_osm_base||null}}
+// The public service is volunteer-run. Only explicit journey requests; no retries or background polling.
+// Conservative per-worker-instance cap (not a globally distributed quota).
+let transitDay='',transitCount=0,nextTransitRequest=0;
+function transitResult(raw,time){
+ const requested=Date.parse(time),latest=requested+6*3600000;
+ const valid=i=>{const start=Date.parse(i.startTime),end=Date.parse(i.endTime);return Number.isFinite(i.duration)&&i.duration>=0&&start>=requested&&start<=latest&&end>=start&&end<=requested+24*3600000&&Array.isArray(i.legs)&&i.legs.some(l=>l.mode&&l.mode!=='WALK')&&i.legs.every(l=>l.from&&l.to&&Number.isFinite(l.duration)&&l.duration>=0)};
+ const itineraries=(Array.isArray(raw?.itineraries)?raw.itineraries:[]).filter(valid).slice(0,3).map(i=>({duration:i.duration,startTime:i.startTime,endTime:i.endTime,transfers:i.transfers,fares:i.fares||i.fare||null,legs:i.legs.map(l=>({mode:cleanText(l.mode,50),from:l.from,to:l.to,duration:l.duration,distance:Number(l.distance)||0,route:cleanText(l.routeShortName||l.displayName||l.routeLongName||'',150),agency:cleanText(l.agencyName||l.agency?.name||l.agency||'',150),headsign:cleanText(l.headsign||'',150),realTime:l.realTime===true,geometry:l.legGeometry||null,steps:(Array.isArray(l.steps)?l.steps:[]).slice(0,80).map(s=>({streetName:cleanText(s.streetName||'',200),relativeDirection:cleanText(s.relativeDirection||'',100),distance:Number(s.distance)||0}))}))}));
+ return {source:'Transitous',external:itineraries.length===0,itineraries};
+}
+async function publicTransit(a,b,time){
+ const now=Date.now(),requested=Date.parse(time),today=new Date(now).toISOString().slice(0,10);
+ if(requested<now-120000||requested>now+7*86400000||Math.hypot(a[0]-b[0],a[1]-b[1])<.00005)return {source:'Transitous',external:true,itineraries:[]};
+ if(transitDay!==today){transitCount=0;transitDay=today}
+ if(now<nextTransitRequest||transitCount>=60)return {source:'Transitous',external:true,itineraries:[]};
+ transitCount++;nextTransitRequest=now+12000;
+ const query=new URLSearchParams({fromPlace:a.join(','),toPlace:b.join(','),time,numItineraries:'3',detailedLegs:'true',transitModes:'TRANSIT',directModes:'',withFares:'true'});
+ return transitResult(await upstream('https://api.transitous.org/api/v5/plan?'+query,{},18000),time);
+}
 let nextStreetRequest=0;
 function streetStep(s){let m=s.maneuver||{};return {streetName:cleanText(s.name||s.ref||'',200),relativeDirection:cleanText([m.type,m.modifier].filter(Boolean).join(':'),100),distance:Number(s.distance)||0}}
 function streetResult(raw,a,b,mode,time){if(raw?.code!=='Ok'||!Array.isArray(raw.routes))return {source:'OSRM / OpenStreetMap',itineraries:[]};let start=new Date(time).toISOString();return {source:'OSRM / OpenStreetMap',estimated:true,itineraries:raw.routes.slice(0,1).filter(r=>Number.isFinite(r.duration)&&r.duration>=0&&Number.isFinite(r.distance)&&typeof r.geometry==='string').map(r=>{let end=new Date(Date.parse(time)+r.duration*1000).toISOString();return {duration:r.duration,startTime:start,endTime:end,transfers:0,fares:null,legs:[{mode,from:{name:'START',lat:a[0],lon:a[1],departure:start},to:{name:'END',lat:b[0],lon:b[1],arrival:end},duration:r.duration,distance:r.distance,geometry:{points:r.geometry,precision:6},realTime:false,steps:(r.legs||[]).flatMap(l=>l.steps||[]).slice(0,100).map(streetStep)}]}})}}
 async function route(u){let a=coord(u.searchParams.get('from')), b=coord(u.searchParams.get('to'));if(Math.hypot(a[0]-b[0],a[1]-b[1])>5)throw new InputError('Use city-scale routing');let mode=u.searchParams.get('mode');if(!['WALK','CAR','TRANSIT'].includes(mode))throw new InputError('Invalid mode');let time=u.searchParams.get('time')||new Date().toISOString();if(!Number.isFinite(Date.parse(time)))throw new InputError('Invalid time');
- if(mode==='TRANSIT')return {source:'External public transport planners',external:true,itineraries:[]};
+ if(mode==='TRANSIT')return publicTransit(a,b,time);
  // Public demo service: one user-initiated request per second per instance; no retries, bulk calls or automation.
  if(Date.now()<nextStreetRequest)throw Error('Street routing busy; retry manually');nextStreetRequest=Date.now()+1200;
  const kind=mode==='WALK'?'foot':'car';let path=a.slice().reverse().join(',')+';'+b.slice().reverse().join(',');const q=new URLSearchParams({steps:'true',overview:'full',geometries:'polyline6',alternatives:'false',generate_hints:'false'});let raw=await upstream('https://routing.openstreetmap.de/routed-'+kind+'/route/v1/driving/'+path+'?'+q,{},15000);return streetResult(raw,a,b,mode,time)
