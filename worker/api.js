@@ -1,4 +1,4 @@
-const UA='CityVia/1.7.1 (https://cityvia.roberto-dacaprile.chatgpt.site/)';
+const UA='CityVia/1.7.2 (https://cityvia.roberto-dacaprile.chatgpt.site/)';
 class InputError extends Error{}
 const langs=new Set(['it','en','de','es','fr']);
 const reply=(obj,status=200,cache='no-store')=>new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':cache,'X-Content-Type-Options':'nosniff'}});
