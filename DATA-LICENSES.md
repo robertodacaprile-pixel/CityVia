@@ -1,0 +1,17 @@
+# Data and external-service notices
+
+The AGPL-3.0-only software license applies to original CityVia code and corresponding source, not to third-party data or software. The following records preserve their own licensing and attribution terms:
+
+| Material | Source and license | Notes |
+|---|---|---|
+| City atlas (`web/cities.json`) | [GeoNames](https://www.geonames.org/export/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Modified by CityVia: European/Italian selection, normalised names and administrative codes, trimmed aliases and duplicates; snapshot dated 2026-12-23. |
+| Structured points of interest (`web/places-extra.json`, raw/label data) | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) for structured data | CityVia normalised/merged selected records and adds original editorial text. Wikidata links and date remain visible. |
+| Remote photo catalogue (`web/photos.json`, photo metadata files) | [Wikimedia Commons](https://commons.wikimedia.org/) | Photos remain subject to the licence listed for each record, at its individual file page. Files are not bundled; credit fields contain author, title, source and license. Consult each linked file page for precise terms, including any share-alike obligation. |
+| Map tiles and live POI data | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/) | Live provider terms also apply. No map tiles are bundled. Do not remove map attribution. |
+| Leaflet 1.9.4 | [Leaflet upstream](https://github.com/Leaflet/Leaflet/tree/v1.9.4), BSD-2-Clause | Unmodified library; copyright preserved in vendor files and `web/assets/leaflet-license.txt`. Preferred upstream sources available at the cited tag. |
+| Reference exchange rates | [Frankfurter](https://frankfurter.dev/) and its official data providers | Dated indicative rates; no guarantee of live trading price. |
+| Travel tariffs, official tourist links and contacts | Each named provider, linked in the guide | Factual prices, links and original CityVia summaries; provider information may change. No license to third-party websites is granted here. |
+
+External routing is subject to the corresponding provider's usage constraints, including [FOSSGIS/OSRM](https://routing.openstreetmap.de/about.html). Public transport is currently referred to external planners and operator sites. Transitous is not enabled in this source release; any integration must observe its [usage policy](https://transitous.org/api/) and provide accurate attribution, stay non-commercial, and avoid heavy traffic.
+
+CityVia does not claim ownership of any external source or photo. The official project name and logo are not a grant of rights to misrepresent affiliation.

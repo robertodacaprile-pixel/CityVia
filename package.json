@@ -1,0 +1,11 @@
+{
+  "name": "cityvia",
+  "version": "1.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node preview.mjs",
+    "test": "node test.mjs"
+  },
+  "license": "AGPL-3.0-only"
+}
