@@ -56,7 +56,7 @@ assert((await get('/currency.js')).ok);
 console.log('Currency: 22 dated rates, both directions, explicit price parsing and unknown/missing currency: OK.');
 const manifest=await(await get('/manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');assert(manifest.icons.some(i=>i.sizes==='512x512'&&i.purpose.includes('maskable')));
 for(const p of ['/assets/logo.svg','/assets/europe-splash.svg','/assets/icon-180.png','/assets/icon-192.png','/assets/icon-512.png'])assert((await get(p)).ok,p);
-const home=await(await get('/')).text();assert(home.includes('CityVia 1.7.1')&&home.includes('launchScreen')&&home.includes('/assets/icon-180.png')&&home.includes('fxCode'));console.log('Branding: splash, standalone PWA manifest, optimized icons, launch fallback and preserved converter: OK.');
+const home=await(await get('/')).text();assert(home.includes('CityVia 1.7.2')&&home.includes('launchScreen')&&home.includes('/assets/icon-180.png')&&home.includes('fxCode'));console.log('Branding: splash, standalone PWA manifest, optimized icons, launch fallback and preserved converter: OK.');
 const geoNodes=new Map();
 const geoNode=id=>{if(!geoNodes.has(id))geoNodes.set(id,{textContent:'',value:'',checked:true,disabled:false,dataset:{},onclick:null,onchange:null});return geoNodes.get(id)}
 let gpsRequests=[],storage=new Map(),placed=null,centred=null,resolveAtlas,selected=0;
@@ -105,9 +105,19 @@ assert(home.includes('https://transitous.org/sources/'));
 const privacy=await(await get('/privacy.html')).text();assert(privacy.includes('Transitous'));
 assert(fs.readFileSync('web/app.js','utf8').includes('transitEstimate'));
 console.log('Transitous: mocked itinerary, stale rejection, departure window, manual throttle, fare and privacy attribution: OK.');
-let sw=await(await get('/sw.js')).text();assert(sw.includes('/cities.json?v=13')&&sw.includes('/trip-tools.js?v=13'));
-assert.equal((await get('/')).headers.get('Cache-Control'),'no-cache');assert.equal((await get('/app.js?v=13')).headers.get('Cache-Control'),'public, max-age=86400, immutable');assert((await get('/')).headers.get('Permissions-Policy').includes('geolocation=(self)'));
+let sw=await(await get('/sw.js')).text();assert(sw.includes('/cities.json?v=14')&&sw.includes('/trip-tools.js?v=14'));
+assert.equal((await get('/')).headers.get('Cache-Control'),'no-cache');assert.equal((await get('/app.js?v=14')).headers.get('Cache-Control'),'public, max-age=86400, immutable');assert((await get('/')).headers.get('Permissions-Policy').includes('geolocation=(self)'));
 let citySet=new Set();for(let c of cities){assert(typeof c[0]==='string'&&c[0].length&&/^[A-Z]{2}$/.test(c[1]));assert(Number.isFinite(c[2])&&Math.abs(c[2])<=90&&Number.isFinite(c[3])&&Math.abs(c[3])<=180);let id=c.slice(0,4).join('|');assert(!citySet.has(id));citySet.add(id)}
 for(let [city,points] of Object.entries(extra))for(let p of points){assert(p[0]&&p[1]);assert(Number.isFinite(p[2])&&Math.abs(p[2])<=90&&Number.isFinite(p[3])&&Math.abs(p[3])<=180)}
 for(let p of Object.values(photos)){assert(p.photo.startsWith('https://'));assert(p.attribution.license&&p.attribution.fileUrl.startsWith('https://'))}
 console.log('QA 1.7: multilingual summaries, verified fares, itinerary ordering, API invalid input, transit with explicit fallback, estimated route timestamps/geometry, offline atlas cache, update freshness, 110085 unique atlas rows, 2995 POIs, 751 photo credits: OK.');
+
+const donateCtx=vm.createContext({TEXT:{it:{},en:{},de:{},es:{},fr:{}},document:{addEventListener(){}}});
+vm.runInContext(fs.readFileSync('web/donations.js','utf8'),donateCtx);
+assert(vm.runInContext('Object.values(TEXT).every(d=>donateKeys.every(k=>d[k]))',donateCtx));
+assert(vm.runInContext('donationEligible({pointerType:"mouse",relatedTarget:null,clientY:0},30001,false,true,true)',donateCtx));
+assert(!vm.runInContext('donationEligible({pointerType:"touch",relatedTarget:null,clientY:0},40000,false,true,true)',donateCtx));
+assert(!vm.runInContext('donationEligible({pointerType:"mouse",relatedTarget:null,clientY:0},40000,true,true,true)',donateCtx));
+assert(home.includes('https://paypal.me/RobertoDaCaprile')&&home.includes('id="donSkip"')&&home.includes('id="exitApp"')&&sw.includes('/donations.js?v=14'));
+assert((await get('/donations.js?v=14')).ok);
+console.log('Voluntary external donations, accessibility, exit intent and no repeat on same page: OK.');

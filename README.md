@@ -1,8 +1,8 @@
 # CityVia — European travel guide
 
-**Version 1.7.1 · 23 December 2026**
+**Version 1.7.2 · 23 December 2026**
 
-CityVia is a free multilingual progressive web application (PWA) for exploring Europe, with particular attention to Italy. No account or payment is required by the app. It has a catalogue of 110,085 populated locations (20,368 in Italy), 2,995 structured points of interest in 133 cities, 751 photo-credit records, maps, gastronomy, restaurants, accommodation, parking, verified accessibility information, operator fare cards and a 22-currency EUR converter.
+CityVia is a free multilingual progressive web application (PWA) for exploring Europe, with particular attention to Italy. No account or payment is required by the app. An optional external PayPal link supports development voluntarily; no features, service access or benefits are sold. It has a catalogue of 110,085 populated locations (20,368 in Italy), 2,995 structured points of interest in 133 cities, 751 photo-credit records, maps, gastronomy, restaurants, accommodation, parking, verified accessibility information, operator fare cards and a 22-currency EUR converter.
 
 [Official CityVia web app](https://cityvia.roberto-dacaprile.chatgpt.site/)
 
