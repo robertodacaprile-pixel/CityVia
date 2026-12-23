@@ -69,3 +69,21 @@ es:['Mi itinerario','Paradas favoritas ordenadas por proximidad desde el centro.
 fr:['Mon itinéraire','Favoris ordonnés par proximité depuis le centre-ville. Distances à vol d’oiseau, pas des durées de trajet.','Télécharger l’itinéraire','Guide et catalogue prêts hors ligne. Cartes, photos distantes et trajets nécessitent Internet.','Hors ligne : guide, catalogue et favoris disponibles. Cartes et trajets au retour de la connexion.','Préparation du guide hors ligne…','Pas de connexion : certains contenus peuvent être indisponibles.','Une partie de cette description est disponible en anglais.','Recherche en direct temporairement indisponible. Le catalogue reste accessible ; utilisez la carte externe.']
 }))tripKeys.forEach((k,i)=>TEXT[l][k]=v[i]);
 for(const [l,v] of Object.entries({it:'Nessun nuovo luogo restituito dalla ricerca live.',en:'No additional places returned by live search.',de:'Keine weiteren Orte in der Live-Suche gefunden.',es:'La búsqueda en directo no devolvió nuevos lugares.',fr:'Aucun lieu supplémentaire trouvé par la recherche en direct.'}))TEXT[l].liveEmpty=v;
+
+for(const [l,v] of Object.entries({
+it:['Orari indicativi da Transitous: verifica presso il gestore, soprattutto coincidenze, accessibilità e tariffe.','Fonti dei trasporti'],
+en:['Timetable estimates from Transitous: confirm with the operator, especially connections, accessibility and fares.','Transport data sources'],
+de:['Fahrplanauskunft von Transitous: Anschlüsse, Barrierefreiheit und Fahrpreise beim Betreiber prüfen.','Verkehrsdatenquellen'],
+es:['Horarios orientativos de Transitous: verifica con el operador, especialmente transbordos, accesibilidad y tarifas.','Fuentes de transporte'],
+fr:['Horaires indicatifs de Transitous : vérifiez auprès de l’opérateur, notamment les correspondances, l’accessibilité et les tarifs.','Sources des transports']
+})){TEXT[l].transitEstimate=v[0];TEXT[l].transitSources=v[1];}
+
+const transitModes=['BUS','TRAM','SUBWAY','RAIL','REGIONAL_RAIL','HIGH_SPEED_RAIL','LONG_DISTANCE','FERRY','TROLLEYBUS','CABLE_CAR','FUNICULAR'];
+for(const [l,labels] of Object.entries({
+it:['Autobus','Tram','Metropolitana','Treno','Treno regionale','Alta velocità','Lunga percorrenza','Traghetto','Filobus','Funivia','Funicolare'],
+en:['Bus','Tram','Metro','Train','Regional train','High-speed train','Long-distance train','Ferry','Trolleybus','Cable car','Funicular'],
+de:['Bus','Straßenbahn','U-Bahn','Zug','Regionalzug','Hochgeschwindigkeitszug','Fernverkehr','Fähre','Oberleitungsbus','Seilbahn','Standseilbahn'],
+es:['Autobús','Tranvía','Metro','Tren','Tren regional','Alta velocidad','Larga distancia','Ferri','Trolebús','Teleférico','Funicular'],
+fr:['Bus','Tram','Métro','Train','Train régional','Grande vitesse','Longue distance','Ferry','Trolleybus','Téléphérique','Funiculaire']
+}))transitModes.forEach((v,i)=>TEXT[l]['transport_'+v]=labels[i]);
+function localizedTransitMode(v){return transitModes.includes(v)?t('transport_'+v):v}
