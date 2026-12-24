@@ -87,3 +87,6 @@ es:['Autobús','Tranvía','Metro','Tren','Tren regional','Alta velocidad','Larga
 fr:['Bus','Tram','Métro','Train','Train régional','Grande vitesse','Longue distance','Ferry','Trolleybus','Téléphérique','Funiculaire']
 }))transitModes.forEach((v,i)=>TEXT[l]['transport_'+v]=labels[i]);
 function localizedTransitMode(v){return transitModes.includes(v)?t('transport_'+v):v}
+
+// Coverage is deliberately explicit: homonyms cannot borrow another city’s guide.
+for(const [l,v] of Object.entries({it:["Guida redazionale della città","Località nel catalogo • guida dettagliata non ancora disponibile; usa la ricerca locale e le fonti regionali."],en:["Editorial city guide","Catalogue locality • detailed guide not yet available; use local search and regional sources."],de:["Redaktioneller Stadtführer","Ort im Katalog • Detailführer noch nicht verfügbar; lokale Suche und regionale Quellen nutzen."],es:["Guía editorial de la ciudad","Localidad del catálogo • guía detallada aún no disponible; usa la búsqueda local y fuentes regionales."],fr:["Guide éditorial de la ville","Localité du catalogue • guide détaillé pas encore disponible ; utilisez la recherche locale et les sources régionales."]})){TEXT[l].coverageEditorial=v[0];TEXT[l].coverageCatalog=v[1]}
