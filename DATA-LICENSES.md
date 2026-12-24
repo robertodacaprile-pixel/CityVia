@@ -16,6 +16,8 @@ External routing is subject to the corresponding provider's usage constraints, i
 
 CityVia does not claim ownership of any external source or photo. The official project name and logo are not a grant of rights to misrepresent affiliation.
 
-### City cover photographs (1.7.3)
+### City cover photographs (1.7.4)
 
 `web/city-covers.json` records selected city images derived from Wikimedia Commons image metadata and Wikidata P18, or a verified local point of interest, with city coordinates and author, file and licence links. The data are not an assertion of endorsement. All thumbnails remain hosted by Wikimedia; their individual licences apply. Dynamic covers request only the selected city centre from Commons, require a geographically relevant reusable-licensed image and preserve author attribution. No image is fabricated; unavailable covers fall back to a neutral background.
+
+The 1.7.4 guide identity table is derived from the verified city-centre catalog; it records editorial keys, ISO country and geographic centres, to prevent unrelated namesakes from inheriting guide content. Routes are submitted by POST by current clients; third-party routing services may still log their requests. Backwards-compatible GET is retained for existing installations, with no-store. Request controls are per worker instance, not a distributed quota.

@@ -56,7 +56,7 @@ assert((await get('/currency.js')).ok);
 console.log('Currency: 22 dated rates, both directions, explicit price parsing and unknown/missing currency: OK.');
 const manifest=await(await get('/manifest.webmanifest')).json();assert.equal(manifest.display,'standalone');assert(manifest.icons.some(i=>i.sizes==='512x512'&&i.purpose.includes('maskable')));
 for(const p of ['/assets/logo.svg','/assets/europe-splash.svg','/assets/icon-180.png','/assets/icon-192.png','/assets/icon-512.png'])assert((await get(p)).ok,p);
-const home=await(await get('/')).text();assert(home.includes('CityVia 1.7.3')&&home.includes('launchScreen')&&home.includes('/assets/icon-180.png')&&home.includes('fxCode'));console.log('Branding: splash, standalone PWA manifest, optimized icons, launch fallback and preserved converter: OK.');
+const home=await(await get('/')).text();assert(home.includes('CityVia 1.7.4')&&home.includes('launchScreen')&&home.includes('/assets/icon-180.png')&&home.includes('fxCode'));console.log('Branding: splash, standalone PWA manifest, optimized icons, launch fallback and preserved converter: OK.');
 const geoNodes=new Map();
 const geoNode=id=>{if(!geoNodes.has(id))geoNodes.set(id,{textContent:'',value:'',checked:true,disabled:false,dataset:{},onclick:null,onchange:null});return geoNodes.get(id)}
 let gpsRequests=[],storage=new Map(),placed=null,centred=null,resolveAtlas,selected=0;
@@ -105,8 +105,8 @@ assert(home.includes('https://transitous.org/sources/'));
 const privacy=await(await get('/privacy.html')).text();assert(privacy.includes('Transitous'));
 assert(fs.readFileSync('web/app.js','utf8').includes('transitEstimate'));
 console.log('Transitous: mocked itinerary, stale rejection, departure window, manual throttle, fare and privacy attribution: OK.');
-let sw=await(await get('/sw.js')).text();assert(sw.includes('/cities.json?v=15')&&sw.includes('/trip-tools.js?v=15'));
-assert.equal((await get('/')).headers.get('Cache-Control'),'no-cache');assert.equal((await get('/app.js?v=15')).headers.get('Cache-Control'),'public, max-age=86400, immutable');assert((await get('/')).headers.get('Permissions-Policy').includes('geolocation=(self)'));
+let sw=await(await get('/sw.js')).text();assert(sw.includes('/cities.json?v=16')&&sw.includes('/trip-tools.js?v=16'));
+assert.equal((await get('/')).headers.get('Cache-Control'),'no-cache');assert.equal((await get('/app.js?v=16')).headers.get('Cache-Control'),'public, max-age=86400, immutable');assert((await get('/')).headers.get('Permissions-Policy').includes('geolocation=(self)'));
 let citySet=new Set();for(let c of cities){assert(typeof c[0]==='string'&&c[0].length&&/^[A-Z]{2}$/.test(c[1]));assert(Number.isFinite(c[2])&&Math.abs(c[2])<=90&&Number.isFinite(c[3])&&Math.abs(c[3])<=180);let id=c.slice(0,4).join('|');assert(!citySet.has(id));citySet.add(id)}
 for(let [city,points] of Object.entries(extra))for(let p of points){assert(p[0]&&p[1]);assert(Number.isFinite(p[2])&&Math.abs(p[2])<=90&&Number.isFinite(p[3])&&Math.abs(p[3])<=180)}
 for(let p of Object.values(photos)){assert(p.photo.startsWith('https://'));assert(p.attribution.license&&p.attribution.fileUrl.startsWith('https://'))}
@@ -118,8 +118,8 @@ assert(vm.runInContext('Object.values(TEXT).every(d=>donateKeys.every(k=>d[k]))'
 assert(vm.runInContext('donationEligible({pointerType:"mouse",relatedTarget:null,clientY:0},30001,false,true,true)',donateCtx));
 assert(!vm.runInContext('donationEligible({pointerType:"touch",relatedTarget:null,clientY:0},40000,false,true,true)',donateCtx));
 assert(!vm.runInContext('donationEligible({pointerType:"mouse",relatedTarget:null,clientY:0},40000,true,true,true)',donateCtx));
-assert(home.includes('https://paypal.me/RobertoDaCaprile')&&home.includes('id="donSkip"')&&home.includes('id="exitApp"')&&sw.includes('/donations.js?v=15'));
-assert((await get('/donations.js?v=15')).ok);
+assert(home.includes('https://paypal.me/RobertoDaCaprile')&&home.includes('id="donSkip"')&&home.includes('id="exitApp"')&&sw.includes('/donations.js?v=16'));
+assert((await get('/donations.js?v=16')).ok);
 console.log('Voluntary external donations, accessibility, exit intent and no repeat on same page: OK.');
 const covers=await(await get('/city-covers.json')).json();assert(Object.keys(covers).length>=130);
 for(const [key,r] of Object.entries(covers)){assert(r.found&&r.photo.startsWith('https://')&&r.attribution.artist&&r.attribution.license&&r.attribution.fileUrl.startsWith('https://commons.wikimedia.org/'));assert(key.endsWith('|'+r.country));assert(cities.some(c=>c[0]===r.city&&c[1]===r.country&&c[2]===r.lat&&c[3]===r.lon))}
@@ -131,9 +131,18 @@ assert.equal((await get('/api/city-photo?name=foo&center=invalid')).status,400);
 const fakePhoto=(name,lat,lon,lic='CC BY-SA 4.0')=>({title:'File:'+name+'.jpg',coordinates:[{lat,lon}],imageinfo:[{mime:'image/jpeg',width:2000,height:1000,thumburl:'https://upload.wikimedia.org/test.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:Test.jpg',extmetadata:{Artist:{value:'Test author'},LicenseShortName:{value:lic},ImageDescription:{value:'Testville panorama'},LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'}}}]});
 const coverCtx=vm.createContext({URL,URLSearchParams,Math,Date,Map,Response,AbortController,setTimeout,clearTimeout,fetch:async()=>({ok:true,json:async()=>({query:{pages:[]}})})});vm.runInContext(source,coverCtx);
 for(let sample of [[fakePhoto('Testville panorama',45.65,13.77),true],[fakePhoto('Portrait',45.65,13.77),false],[fakePhoto('Testville panorama',55,13.77),false],[fakePhoto('Testville panorama',45.65,13.77,'CC BY-NC 4.0'),false]]){coverCtx.raw={query:{pages:[sample[0]]}};assert.equal(vm.runInContext('coverFromPages(raw,"Testville",[45.65,13.77]).found',coverCtx),sample[1])}
-assert(sw.includes('/city-covers.json?v=15')&&sw.includes('/city-cover.js?v=15')&&home.includes('heroPhotoStatus')&&home.includes('data-t="onlineGuide"'));
+assert(sw.includes('/city-covers.json?v=16')&&sw.includes('/city-cover.js?v=16')&&home.includes('heroPhotoStatus')&&home.includes('data-t="onlineGuide"'));
 console.log('City covers: cross-country and distance checks, licences, location validation, neutral fallback, five languages and cache: OK. '+Object.keys(covers).length+' verified covers.');
 const help=await(await get('/help.html')).text();
 for(const l of ['it','en','de','es','fr'])assert(help.includes('id="guide-'+l+'"')&&help.includes('lang="'+l+'"'));
 assert(home.includes('href="/help.html"')&&sw.includes('/help.html')&&help.includes('cityvia-lang'));
 console.log('Online help: five localized complete guides and offline cache: OK.');
+const identityCtx=vm.createContext({});vm.runInContext(fs.readFileSync('web/guide-identities.js','utf8'),identityCtx);
+identityCtx.atlas=cities;assert.equal(vm.runInContext('GUIDE_IDENTITIES.length',identityCtx),134);
+const results=vm.runInContext('GUIDE_IDENTITIES.map(r=>[r[0],guideIdentity([r[4],r[1],r[2],r[3],0,"",""])])',identityCtx);assert(results.every(([expected,actual])=>expected===actual),JSON.stringify(results.filter(([a,b])=>a!==b)));
+for(const [n,cc] of [['Roma','RO'],['Roma','SE'],['Belgrade','BE'],['Porto','IT'],['Porto','ES'],['Salzburg','DE'],['Pula','IT'],['Valletta','IT']]){identityCtx.sample=cities.find(c=>c[0]===n&&c[1]===cc);assert(identityCtx.sample,`${n} ${cc}`);assert.equal(vm.runInContext('guideIdentity(sample)',identityCtx),null,`${n} ${cc}`)}
+for(const [n,cc,k] of [['Roma','IT','Roma'],['Trieste','IT','Trieste'],['Pula','HR','Pula'],['Porto','PT','Porto'],['Salzburg','AT','Salzburg'],['Valletta','MT','Valletta']]){identityCtx.sample=cities.find(c=>c[0]===n&&c[1]===cc);assert(identityCtx.sample,`${n} ${cc}`);assert.equal(vm.runInContext('guideIdentity(sample)',identityCtx),k,`${n} ${cc}`)}
+assert(home.includes('guide-identities.js?v=16')&&sw.includes('guide-identities.js?v=16'));assert((await get('/guide-identities.js')).ok);
+const post=(body,headers={'Content-Type':'application/json'})=>worker.fetch(new Request('https://cityvia.test/api/route',{method:'POST',headers,body}));
+assert.equal((await post('{')).status,400);assert.equal((await post(JSON.stringify({from:'not-coordinates',to:'45,13',mode:'WALK'}))).status,400);assert.equal((await post(JSON.stringify({from:'45,13',to:'45,13',mode:'TRANSIT'}))).headers.get('Cache-Control'),'no-store');
+console.log('1.7.4: 134 identities, verified canonical cities and eight homonyms, POST privacy validation, cache revision and coverage OK.');

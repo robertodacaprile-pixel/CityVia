@@ -1,6 +1,6 @@
 # CityVia — European travel guide
 
-**Version 1.7.3 · 24 December 2026**
+**Version 1.7.4 · 24 December 2026**
 
 CityVia is a free multilingual progressive web application (PWA) for exploring Europe, with particular attention to Italy. No account or payment is required by the app. An optional external PayPal link supports development voluntarily; no features, service access or benefits are sold. It has a catalogue of 110,085 populated locations (20,368 in Italy), 2,995 structured points of interest in 133 cities, 751 photo-credit records, maps, gastronomy, restaurants, accommodation, parking, verified accessibility information, operator fare cards and a 22-currency EUR converter.
 
@@ -36,6 +36,13 @@ Open http://localhost:5173/ in a browser. The build assembles the editable `web/
 - `worker/api.js`: limited, user-initiated external requests for places, rates and walking/driving/public transport routes, with a conservative Transitous throttle.
 - `build_worker.py`, `preview.mjs`, `test.mjs`: reproducible build, local preview and validation.
 - Data preparation scripts and raw public-source snapshots are included; the published catalogue is directly editable and already built into `web/`.
+
+## Changes in 1.7.4
+
+- Editorial data, restaurant menus, transport and accessibility information now resolve only against 134 explicit country-and-centre identities; unmatched localities use the catalogue and regional fallback.
+- Routing uses an uncached POST from the browser; legacy validated GET remains for existing clients. Provider requests have bounded per-instance caches and backoff (not a globally distributed quota).
+- Explicit guide coverage, keyboard tabs and focus indicators; expanded privacy and source notices.
+- `npm test` builds automatically; `node generate-guide-identities.mjs` regenerates the verified identity table.
 
 ## License
 
