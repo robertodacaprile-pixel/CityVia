@@ -1,4 +1,4 @@
-const UA='CityVia/1.7.2 (https://cityvia.roberto-dacaprile.chatgpt.site/)';
+const UA='CityVia/1.7.3 (https://cityvia.roberto-dacaprile.chatgpt.site/)';
 class InputError extends Error{}
 const langs=new Set(['it','en','de','es','fr']);
 const reply=(obj,status=200,cache='no-store')=>new Response(JSON.stringify(obj),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':cache,'X-Content-Type-Options':'nosniff'}});
@@ -40,5 +40,41 @@ async function handleApi(req){const u=new URL(req.url);try{if(req.method!=='GET'
  let result,cache='private,max-age=0';if(u.pathname==='/api/places'){result=await places(u);cache='private,max-age=3600'}
  else if(u.pathname==='/api/rates'){result=await upstream('https://api.frankfurter.dev/v2/rates?base=EUR&quotes=GBP,CZK,HUF,PLN,RON,SEK,DKK,NOK,CHF,ISK,BAM,RSD,MKD,ALL,TRY,UAH,BYN,RUB,MDL,GEL,AMD,AZN',{},10000);cache='private,max-age=60'}
  else if(u.pathname==='/api/route'){result=await route(u);}
+ else if(u.pathname==='/api/city-photo'){result=await cityPhoto(u);cache=result.temporary?'no-store':result.found?'public,max-age=86400':'public,max-age=3600'}
  else return reply({error:'Not found'},404);return reply(result,200,cache);
  }catch(e){return reply({error:String(e.message||e).slice(0,100),unavailable:!(e instanceof InputError)},e instanceof InputError?400:503)}}
+
+// Wikimedia Commons: one geographically bounded, opt-in-by-city-selection lookup when no curated cover exists.
+// Only representative landscape/landmark photos with verifiable authorship, location and reusable licence.
+const coverCache=new Map();let nextCoverRequest=0,coverBackoff=0;
+const coverNorm=s=>String(s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+const coverDistance=(a,b)=>{let k=Math.PI/180;return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin((a[0]-b[0])*k/2)**2+Math.cos(a[0]*k)*Math.cos(b[0]*k)*Math.sin((a[1]-b[1])*k/2)**2)))};
+function validCoverLicense(s){return /^CC BY(?:-SA)? (?:1\.0|2\.0|2\.5|3\.0|4\.0)(?: [a-zA-Z]{2,3})?$/.test(s)||/^CC0(?: 1\.0)?$/.test(s)||s==='Public domain'}
+function coverWikiURL(s,hosts){try{let u=new URL(String(s));return u.protocol==='https:'&&hosts.includes(u.hostname)?u.href:''}catch{return ''}}
+function coverFromPages(raw,name,center){
+ let match=coverNorm(name);const accepted=[];
+ for(const p of raw?.query?.pages||[]){
+  let i=p.imageinfo?.[0],m=i?.extmetadata||{},v=k=>cleanText(m[k]?.value,1000).trim(),title=String(p.title||'').replace(/^File:/,''),text=coverNorm(title+' '+v('ImageDescription')+' '+v('Categories')).replace(/panoramio/g,'');
+  if(!i||!p.coordinates?.some(c=>Number.isFinite(c.lat)&&Number.isFinite(c.lon)&&coverDistance(center,[c.lat,c.lon])<=3)||!['image/jpeg','image/png','image/webp'].includes(i.mime)||i.width<640||i.height<360||i.width/i.height<1.12)continue;
+  const lic=v('LicenseShortName'),artist=v('Artist')||(lic==='Public domain'?'Unknown author':''),photo=coverWikiURL(i.thumburl||i.url,['upload.wikimedia.org','thumb.wikimedia.org']),fileUrl=coverWikiURL(i.descriptionurl,['commons.wikimedia.org']);
+  if(!photo||!fileUrl||!artist||!validCoverLicense(lic))continue;
+  // Avoid faces, people, interiors, maps, documents, vehicles, flags and unrelated or ambiguous media.
+  if(/\b(portrait|selfie|ritratto|interior|interno|grave|tomb|tomba|painting|drawing|schema|route map|logo|flag|stemma|collage|montage|bus|train|tram|vehicle|document|passport|sign|segnale|parking|parcheggio)\b/i.test(title))continue;
+  const landmark=/panoram|skyline|cityscape|veduta|aerial|from above|vue |vista |duomo|cathedral|cattedrale|church|chiesa|basilic|castel|castle|schloss|piazza|square|palazz|palace|bridge|ponte|fortress|monument|historic|old town|centro storico|altstadt|stadtansicht|ortskern|churchtower|kirche|rathaus|eglise|église|chateau|château|pont |plaza|iglesia|catedral|cerk|crkv|grad\b/i;
+  // Location is confirmed by geotag, title/description and recognizable external landmark wording.
+  if(!match||!text.includes(match)||!landmark.test(text)||/360[°º]|equirectangular|spherical panorama/i.test(title))continue;
+  let cleanTitle=title.replace(/panoramio/ig,'');let rank=(/panoram|skyline|cityscape|veduta|aerial|vista |vue /i.test(cleanTitle)?8:0)+(landmark.test(cleanTitle)?4:0)+(coverNorm(title).includes(match)?4:0)+Math.min(i.width/i.height,3);
+  accepted.push({rank,result:{found:true,title,photo,attribution:{artist:artist.slice(0,220),license:lic,licenseUrl:v('LicenseUrl'),fileUrl},subject:name,source:'Wikimedia Commons · geotagged local photograph'}})
+ }
+ accepted.sort((a,b)=>b.rank-a.rank);return accepted[0]?.result||{found:false};
+}
+async function cityPhoto(u){
+ const name=String(u.searchParams.get('name')||'').trim();if(name.length<2||name.length>120||/[<>\u0000-\u001f]/.test(name))throw new InputError('Invalid city name');
+ const center=coord(u.searchParams.get('center')),key=coverNorm(name)+'|'+center.map(n=>n.toFixed(3)).join(','),now=Date.now(),saved=coverCache.get(key);
+ if(saved&&saved.exp>now)return saved.value;
+ if(now<nextCoverRequest||now<coverBackoff)return {found:false,temporary:true};
+ nextCoverRequest=now+1800;
+ const q=new URLSearchParams({action:'query',generator:'geosearch',ggsnamespace:'6',ggscoord:center.join('|'),ggsradius:'3000',ggslimit:'25',prop:'imageinfo|coordinates',iiprop:'url|extmetadata|mime|size',iiurlwidth:'960',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl|ImageDescription|Categories',format:'json',formatversion:'2',maxlag:'5'});
+ try{let raw=await upstream('https://commons.wikimedia.org/w/api.php?'+q,{},12000);if(raw.error)throw Error('Photo provider busy');let value=coverFromPages(raw,name,center);coverCache.set(key,{value,exp:now+(value.found?7*86400000:86400000)});if(coverCache.size>400)coverCache.delete(coverCache.keys().next().value);return value}
+ catch{coverBackoff=Date.now()+60000;return {found:false,temporary:true}}
+}
