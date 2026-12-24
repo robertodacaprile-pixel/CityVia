@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#103b3b">
+<meta name="description" content="Guida pratica di CityVia: ricerca città, itinerari, GPS, installazione, accessibilità e uso offline. User guide in five languages.">
+<title>Come usare CityVia – CityVia</title><link rel="icon" href="/assets/logo.svg"><link rel="apple-touch-icon" href="/assets/icon-180.png"><link rel="stylesheet" href="/style.css">
+<style>
+[hidden]{display:none!important}.help-header{position:relative;gap:.8rem;flex-wrap:wrap}.help-header .brand{gap:10px}.help-header .brand img{width:44px;height:44px;flex-shrink:0}.help-select{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink,#172e31);font-size:14px;font-weight:650}.help-select select{max-width:100%;min-height:44px;padding:8px;background:#fff}.help-brand-link{text-decoration:none}.help-skip{position:fixed;top:.5rem;left:.5rem;padding:12px;background:#fff;border:2px solid #17685d;z-index:100;transform:translateY(-200%)}.help-skip:focus{transform:none}.help-main{max-width:1130px;padding:20px clamp(14px,3vw,30px) 42px}.help-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:#103b3b;color:white;padding:clamp(24px,5vw,46px);margin-bottom:20px;box-shadow:0 10px 24px #103b3b20;min-height:245px;display:flex;align-items:center}.help-lead{position:relative;z-index:1;max-width:700px}.help-kicker{display:block;color:#ffdc94;font-size:.81rem;font-weight:800;letter-spacing:1.6px}.help-hero h1{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.06;letter-spacing:-.04em;margin:.45rem 0 1rem;color:#fff}.help-hero p{font-size:1.05rem;line-height:1.65;color:#f1f8f2;max-width:630px;margin:0 0 1.15rem}.help-hero-art{position:absolute;z-index:0;pointer-events:none;right:0;bottom:0;width:min(80%,700px);height:auto;opacity:.17}.help-hero-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;border-radius:10px;background:#fff;color:#103b3b;text-decoration:none;padding:10px 16px;font-weight:750}.help-hero-link:hover{background:#e5f1ed}.help-contents.card{display:block;padding:24px;margin-bottom:20px}.help-contents h2{margin:0 0 12px;font-size:1.2rem}.help-contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 25px;list-style-position:outside;padding:0 0 0 1.6rem;margin:0}.help-contents li{padding-left:4px;font-weight:650;color:var(--green,#17685d)}.help-contents a{display:inline-block;padding:8px 0;line-height:1.35;color:#17665b;text-decoration:underline;overflow-wrap:anywhere;min-height:36px}.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.help-section.card{display:block;position:relative;padding:22px 24px;min-width:0;scroll-margin-top:16px;background:#fff;box-shadow:0 4px 15px #103b3b08}.help-section:target{outline:2px solid #b77324;outline-offset:3px}.help-number{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:36px;padding:3px 8px;border-radius:10px;background:#e8f1ec;color:#17685d;font-size:.83rem;font-weight:800;letter-spacing:.03em;margin-bottom:10px}.help-section h2{font-size:1.23rem;line-height:1.26;letter-spacing:-.02em;color:#103b3b;margin:0 0 12px}.help-section p,.help-steps li{font-size:1rem;line-height:1.6;color:#172e31;margin:0 0 11px;overflow-wrap:anywhere}.help-section p:last-child,.help-steps li:last-child{margin-bottom:0}.help-steps{margin:0 0 12px;padding-left:1.45rem}.help-steps li{padding-left:4px}.help-source{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px;margin-top:12px;border-top:1px solid #dce5df}.help-source a{min-height:32px;display:block;padding:4px 0;font-weight:650;overflow-wrap:anywhere}.help-grid section[id$="-privacy"]{grid-column:1/-1}.help-footer{font-size:.875rem;overflow-wrap:anywhere}.help-footer a{color:inherit}@media(max-width:720px){.help-header{padding:10px 15px}.help-select{gap:5px}.help-select select{padding:6px;max-width:148px}.help-main{padding:12px 12px 32px}.help-hero{padding:28px 20px;min-height:0;border-radius:16px}.help-hero-art{width:100%;opacity:.11}.help-contents.card,.help-section.card{padding:18px}.help-grid,.help-contents ol{grid-template-columns:minmax(0,1fr);gap:12px}.help-contents ol{gap:0}.help-contents a{min-height:44px;display:flex;align-items:center}.help-grid section[id$="-privacy"]{grid-column:auto}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{.help-header,.help-topnav,.help-skip,.help-hero-link,.help-footer,.help-contents{display:none!important}.help-main{max-width:none;padding:0}.help-grid{display:block}.help-section.card{box-shadow:none;border:0;border-bottom:1px solid #bbb;break-inside:avoid;padding:12px 0}.help-hero{background:#fff;color:#172e31;min-height:0;padding:0;box-shadow:none}.help-hero h1,.help-hero p,.help-kicker{color:#172e31}.help-hero-art{display:none}}
+</style>
+</head>
+<body>
+<a class="help-skip" href="#help-main" data-copy="skip">Vai alla guida</a>
+<header class="help-header"><a class="brand help-brand-link" href="/" aria-label="CityVia"><img src="/assets/logo.svg" alt="" width="44" height="44"><strong>City<span>Via</span></strong></a><label class="help-select" for="help-lang"><span data-copy="language">Lingua</span><select id="help-lang"><option value="it" lang="it">Italiano</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></label></header>
+<nav class="legal help-topnav" aria-label="CityVia"><a href="/" data-copy="app">Apri CityVia</a><a href="/privacy.html" data-copy="privacy">Privacy</a><a href="/terms.html" data-copy="terms">Termini d’uso</a><a href="/support.html" data-copy="support">Assistenza</a></nav>
+<main class="help-main" id="help-main" tabindex="-1">
+<article class="help-article" id="guide-it" lang="it" aria-labelledby="title-it">
+<section class="help-hero"><div class="help-lead"><span class="help-kicker">GUIDA PRATICA</span><h1 id="title-it">Come usare CityVia</h1><p>Dalla prima ricerca all’itinerario: scopri come orientarti in CityVia, la guida turistica europea gratuita, senza account e senza acquisti in-app.</p><a class="help-hero-link" href="/">Apri CityVia <span aria-hidden="true">→</span></a></div><img src="/assets/europe-splash.svg" alt="" decoding="async" class="help-hero-art"></section>
+<nav class="help-contents card" aria-labelledby="contents-it"><h2 id="contents-it">In questa guida</h2><ol>
+<li><a href="#it-search">Cerca una città e scopri la copertina</a></li>
+<li><a href="#it-gps">Trova la città più vicina con il GPS</a></li>
+<li><a href="#it-categories">Esplora la guida</a></li>
+<li><a href="#it-currency">Converti prezzi e valute</a></li>
+<li><a href="#it-route">Organizza un percorso</a></li>
+<li><a href="#it-access">Controlla prezzi e accessibilità</a></li>
+<li><a href="#it-favorites">Salva i luoghi e prepara la giornata</a></li>
+<li><a href="#it-install">Installa CityVia sul telefono</a></li>
+<li><a href="#it-offline">Usala anche con connessione limitata</a></li>
+<li><a href="#it-privacy">Privacy, donazioni e assistenza</a></li>
+</ol></nav><div class="help-grid">
+<section class="help-section card" id="it-search" aria-labelledby="it-search-title"><div class="help-number" aria-hidden="true">01</div><h2 id="it-search-title">Cerca una città e scopri la copertina</h2>
+<ol class="help-steps"><li>Seleziona un Paese o lascia “Europa”. Scrivi il nome della città in “Cerca città”; prova anche il nome nella lingua locale, ad esempio Wien per Vienna. Premi “Cerca” e scegli il risultato corretto, verificando Paese e zona. I pulsanti rapidi portano alle località proposte.</li><li>La scheda in alto mostra nome, regione o Paese, introduzione e collegamenti. Quando è disponibile, la fotografia di copertina riguarda la città selezionata: il soggetto e il link “Foto e licenza” aiutano a verificarla. Se non c’è una foto verificata, appare uno sfondo neutro con un avviso.</li></ol>
+</section>
+<section class="help-section card" id="it-gps" aria-labelledby="it-gps-title"><div class="help-number" aria-hidden="true">02</div><h2 id="it-gps-title">Trova la città più vicina con il GPS</h2>
+<p>“Posizione automatica all’avvio” è attiva per impostazione iniziale. Il browser chiede il consenso; puoi disattivarla in qualsiasi momento. “Vicino a me” avvia una ricerca manuale e tenta di individuare la località del catalogo più vicina.</p>
+<p>Se hai negato l’accesso, consenti la posizione nelle impostazioni del sito o del browser e riprova; altrimenti cerca una città per nome. La posizione può essere imprecisa o non disponibile. Il pulsante “La mia posizione” sulla mappa la centra quando è stata rilevata.</p>
+</section>
+<section class="help-section card" id="it-categories" aria-labelledby="it-categories-title"><div class="help-number" aria-hidden="true">03</div><h2 id="it-categories-title">Esplora la guida</h2>
+<p>Usa le schede “Monumenti”, “Cosa fare”, “Gastronomia”, “Dove mangiare”, “Alberghi”, “Parcheggi”, “Mezzi e contatti” e “Preferiti”. Apri le schede dei luoghi per trovare descrizioni, immagini, fonti, prezzi disponibili e indicazioni.</p>
+<p>“Carica luoghi vicini” aggiunge, quando disponibili, punti di interesse cartografici; i filtri aiutano a restringere l’elenco. Per menu, prenotazioni, disponibilità e tariffe degli alberghi, segui i collegamenti al gestore. La copertura e il dettaglio variano da una località all’altra.</p>
+</section>
+<section class="help-section card" id="it-currency" aria-labelledby="it-currency-title"><div class="help-number" aria-hidden="true">04</div><h2 id="it-currency-title">Converti prezzi e valute</h2>
+<p>Nel convertitore scegli la valuta locale oppure quella che ti interessa. Inserisci un importo nella valuta locale o in euro: l’altro campo viene calcolato automaticamente. “Aggiorna cambio” richiede dati recenti.</p>
+<p>I prezzi espressi in altre valute possono riportare anche un equivalente in EUR. Controlla la data del tasso di riferimento e l’eventuale indicazione di dati salvati: la conversione è orientativa, non include commissioni e non è il tasso garantito dalla tua banca.</p>
+</section>
+<section class="help-section card" id="it-route" aria-labelledby="it-route-title"><div class="help-number" aria-hidden="true">05</div><h2 id="it-route-title">Organizza un percorso</h2>
+<ol class="help-steps"><li>Premi “Percorso” su un luogo, selezionalo nel menu Destinazione o tocca un punto della mappa.</li><li>Imposta la partenza: “Centro città”, “Posizione GPS” (consenti l’accesso) oppure “Punto sulla mappa” e tocca la mappa per scegliere l’origine.</li><li>Seleziona “A piedi”, “Auto” o “Mezzi”. Imposta data e ora di partenza nella zona oraria locale della città, poi premi “Calcola percorso”. Controlla durata, distanza, fermate, eventuali cambi e biglietti quando il servizio li fornisce.</li></ol>
+<p>Per i mezzi pubblici, tariffe, orari e copertura possono cambiare. Se non viene trovato un percorso o il servizio non risponde, usa il pianificatore ufficiale disponibile o “Apri navigatore”, quindi verifica con il gestore locale. I percorsi stradali sono stime: segui segnaletica, limitazioni e condizioni reali.</p>
+</section>
+<section class="help-section card" id="it-access" aria-labelledby="it-access-title"><div class="help-number" aria-hidden="true">06</div><h2 id="it-access-title">Controlla prezzi e accessibilità</h2>
+<p>Distingui “Prezzo da menu pubblicato”, un prezzo verificato e le stime indicative; se manca il prezzo non significa che l’ingresso sia gratuito. Controlla la data e la fonte e chiedi conferma per biglietti, orari, coperto, ZTL o parcheggi.</p>
+<p>La Carta europea della disabilità (EDC) non è il contrassegno europeo di parcheggio (CUDE in Italia). Un’indicazione di accettazione o agevolazione si riferisce alle informazioni pubblicate per quel luogo; “da verificare” o un dato assente non equivalgono a un rifiuto. Conferma sempre documenti richiesti, eventuale gratuità dell’accompagnatore e condizioni di accesso con la struttura.</p>
+<div class="help-source"><a href="https://ministrodisabilita.gov.it/en/european-disability-card-edc/where-to-use-it/" target="_blank" rel="noopener noreferrer">Convenzioni italiane per la Carta</a><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-disability-card-and-european-parking-card-persons-disabilities_en" target="_blank" rel="noopener noreferrer">Informazioni ufficiali dell’Unione europea</a></div>
+</section>
+<section class="help-section card" id="it-favorites" aria-labelledby="it-favorites-title"><div class="help-number" aria-hidden="true">07</div><h2 id="it-favorites-title">Salva i luoghi e prepara la giornata</h2>
+<p>Premi “Salva” su un luogo; lo ritrovi nei “Preferiti”. “Rimuovi” lo toglie. I preferiti restano in questo browser o dispositivo e non richiedono un account.</p>
+<p>Dove sono disponibili le coordinate, il piano della giornata propone un ordine indicativo delle tappe della città; puoi aprire i percorsi o esportare l’itinerario in un file di testo. Le distanze del piano sono stime in linea d’aria: verifica i percorsi effettivi.</p>
+</section>
+<section class="help-section card" id="it-install" aria-labelledby="it-install-title"><div class="help-number" aria-hidden="true">08</div><h2 id="it-install-title">Installa CityVia sul telefono</h2>
+<p>iPhone e iPad: apri CityVia in Safari, premi Condividi e scegli “Aggiungi alla schermata Home”. Conferma il nome e, se presente, l’opzione per aprirla come web app.</p>
+<p>Android: aprila in Chrome, tocca il menu con i tre puntini e scegli “Installa app” o “Aggiungi a schermata Home”, se disponibile. Puoi provare anche il pulsante “Installa” nell’app. Se il browser non propone l’installazione, continua a usare CityVia dal sito.</p>
+</section>
+<section class="help-section card" id="it-offline" aria-labelledby="it-offline-title"><div class="help-number" aria-hidden="true">09</div><h2 id="it-offline-title">Usala anche con connessione limitata</h2>
+<p>Apri CityVia online prima di partire e attendi che il messaggio sulla guida offline indichi che il catalogo è pronto. Il catalogo di base, le schede incluse e alcune risorse possono essere disponibili senza connessione quando sono state salvate dal browser.</p>
+<p>Mappe, foto remote, punti aggiuntivi, percorsi, orari e cambi aggiornati possono richiedere Internet; eventuali dati salvati potrebbero non essere attuali. Non fare affidamento sull’offline per biglietti, navigazione o disponibilità in tempo reale.</p>
+</section>
+<section class="help-section card" id="it-privacy" aria-labelledby="it-privacy-title"><div class="help-number" aria-hidden="true">10</div><h2 id="it-privacy-title">Privacy, donazioni e assistenza</h2>
+<p>Il GPS è facoltativo: la posizione precisa è tenuta in memoria durante l’uso della pagina. Preferenze e preferiti sono salvati localmente; cancellando i dati del sito puoi perderli. I servizi esterni necessari a mappe, foto e itinerari possono elaborare i dati richiesti; consulta l’informativa Privacy.</p>
+<p>CityVia è gratuita e open source. Il pulsante “Dona” conduce a PayPal e la donazione è interamente volontaria, senza sbloccare funzioni. Puoi chiudere l’app quando vuoi.</p>
+<p>Per segnalare un errore, suggerire un miglioramento o chiedere assistenza, contatta Roberto Da Caprile. Indica città, luogo o schermata e descrivi il problema; non inviare documentazione sanitaria né altri dati sensibili. Per informazioni di viaggio, biglietti e agevolazioni, verifica direttamente con il gestore. Il codice è disponibile su GitHub con licenza AGPL-3.0.</p>
+<div class="help-source"><a href="/privacy.html">Privacy</a><a href="/terms.html">Termini d’uso</a><a href="/support.html">Assistenza</a><a href="mailto:roberto.dacaprile@gmail.com">Contatta Roberto</a><a href="https://github.com/robertodacaprile-pixel/CityVia" target="_blank" rel="noopener noreferrer">Fonte e licenza del codice · AGPL-3.0</a></div>
+</section>
+</div></article>
+<article class="help-article" id="guide-en" lang="en" aria-labelledby="title-en" hidden>
+<section class="help-hero"><div class="help-lead"><span class="help-kicker">QUICK START GUIDE</span><h1 id="title-en">How to use CityVia</h1><p>From your first search to your itinerary, learn how to use CityVia, the free European travel guide with no account or in-app purchases.</p><a class="help-hero-link" href="/">Open CityVia <span aria-hidden="true">→</span></a></div><img src="/assets/europe-splash.svg" alt="" decoding="async" class="help-hero-art"></section>
+<nav class="help-contents card" aria-labelledby="contents-en"><h2 id="contents-en">In this guide</h2><ol>
+<li><a href="#en-search">Find a city and discover its cover</a></li>
+<li><a href="#en-gps">Find the nearest city with GPS</a></li>
+<li><a href="#en-categories">Explore the guide</a></li>
+<li><a href="#en-currency">Convert prices and currencies</a></li>
+<li><a href="#en-route">Plan your route</a></li>
+<li><a href="#en-access">Check prices and accessibility</a></li>
+<li><a href="#en-favorites">Save places and plan your day</a></li>
+<li><a href="#en-install">Install CityVia on your phone</a></li>
+<li><a href="#en-offline">Use the guide with limited connectivity</a></li>
+<li><a href="#en-privacy">Privacy, donations and support</a></li>
+</ol></nav><div class="help-grid">
+<section class="help-section card" id="en-search" aria-labelledby="en-search-title"><div class="help-number" aria-hidden="true">01</div><h2 id="en-search-title">Find a city and discover its cover</h2>
+<ol class="help-steps"><li>Select a country or leave the filter set to “Europe”. Enter a city name in “Find a city”; you can also try its local spelling, such as Wien for Vienna. Select “Search” and choose the correct result, checking the country and area. Quick buttons take you to suggested cities.</li><li>The top card shows the name, region or country, introduction and links. When available, its cover photograph depicts the selected city; the subject and “Photo and licence” link help you verify it. If no verified image is available, a neutral background and notice are shown.</li></ol>
+</section>
+<section class="help-section card" id="en-gps" aria-labelledby="en-gps-title"><div class="help-number" aria-hidden="true">02</div><h2 id="en-gps-title">Find the nearest city with GPS</h2>
+<p>“Automatic location on startup” is enabled initially. Your browser asks for permission, and you can turn the option off at any time. “Near me” starts a manual search and attempts to find the nearest place in the catalogue.</p>
+<p>If you denied access, allow location in your site or browser settings and retry; otherwise search for a city by name. Location can be inaccurate or unavailable. The map’s “My location” button centres it once a location has been obtained.</p>
+</section>
+<section class="help-section card" id="en-categories" aria-labelledby="en-categories-title"><div class="help-number" aria-hidden="true">03</div><h2 id="en-categories-title">Explore the guide</h2>
+<p>Use the tabs “Sights”, “Things to do”, “Local food”, “Where to eat”, “Hotels”, “Parking”, “Transit &amp; contacts” and “Favourites”. Place cards provide descriptions, images, sources, available prices and directions.</p>
+<p>“Load nearby places” adds map-based points of interest when available; filters help narrow the results. Follow the operator’s links to check menus, bookings, actual availability and hotel rates. Coverage and level of detail vary by place.</p>
+</section>
+<section class="help-section card" id="en-currency" aria-labelledby="en-currency-title"><div class="help-number" aria-hidden="true">04</div><h2 id="en-currency-title">Convert prices and currencies</h2>
+<p>Select the local currency or any currency of interest in the converter. Enter an amount in the local currency or euros: the other field is calculated automatically. “Refresh rates” requests recent data.</p>
+<p>Prices in other currencies may also show an EUR equivalent. Check the reference rate date and any cached-data notice. The conversion is indicative, excludes fees and is not your bank’s guaranteed exchange rate.</p>
+</section>
+<section class="help-section card" id="en-route" aria-labelledby="en-route-title"><div class="help-number" aria-hidden="true">05</div><h2 id="en-route-title">Plan your route</h2>
+<ol class="help-steps"><li>Select “Route” on a place card, choose a destination from the menu, or tap a point on the map.</li><li>Set the origin: “City centre”, “GPS location” (allow access), or “Point on map” and tap the map to select your starting point.</li><li>Select “Walk”, “Drive” or “Transit”. Set the departure date and time in the city’s local time zone, then select “Calculate route”. Check duration, distance, stops, possible changes and tickets where supplied by the service.</li></ol>
+<p>Public transport fares, schedules and coverage can change. If no route is found or the service is unavailable, use the official planner when offered or “Open navigator”, then check with the local operator. Road routes are estimates: follow signs, restrictions and actual conditions.</p>
+</section>
+<section class="help-section card" id="en-access" aria-labelledby="en-access-title"><div class="help-number" aria-hidden="true">06</div><h2 id="en-access-title">Check prices and accessibility</h2>
+<p>Distinguish a published menu price, a checked price and an indicative estimate; a missing price does not mean admission is free. Check the date and source, and confirm tickets, hours, cover charges, limited traffic zones and parking.</p>
+<p>The European Disability Card (EDC) is not the European parking card for persons with disabilities. An acceptance or concession label refers to published information for that venue; “check with venue” or missing information does not mean refusal. Always confirm required documents, companion concessions and access conditions with the venue.</p>
+<div class="help-source"><a href="https://ministrodisabilita.gov.it/en/european-disability-card-edc/where-to-use-it/" target="_blank" rel="noopener noreferrer">Italian Disability Card agreements</a><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-disability-card-and-european-parking-card-persons-disabilities_en" target="_blank" rel="noopener noreferrer">Official European Union information</a></div>
+</section>
+<section class="help-section card" id="en-favorites" aria-labelledby="en-favorites-title"><div class="help-number" aria-hidden="true">07</div><h2 id="en-favorites-title">Save places and plan your day</h2>
+<p>Select “Save” on a place card to find it under “Favourites”. Select “Remove” to delete it. Favourites stay in this browser or device and do not require an account.</p>
+<p>Where coordinates are available, the day planner suggests an approximate order for stops in the city. You can open routes or export the itinerary as a text file. The planner’s distances are straight-line estimates: check actual routes.</p>
+</section>
+<section class="help-section card" id="en-install" aria-labelledby="en-install-title"><div class="help-number" aria-hidden="true">08</div><h2 id="en-install-title">Install CityVia on your phone</h2>
+<p>iPhone and iPad: open CityVia in Safari, tap Share, and choose “Add to Home Screen”. Confirm the name and, if offered, the option to open it as a web app.</p>
+<p>Android: open it in Chrome, tap the three-dot menu and select “Install app” or “Add to Home Screen”, if available. You can also try “Install” within the app. If your browser does not offer installation, keep using CityVia from the website.</p>
+</section>
+<section class="help-section card" id="en-offline" aria-labelledby="en-offline-title"><div class="help-number" aria-hidden="true">09</div><h2 id="en-offline-title">Use the guide with limited connectivity</h2>
+<p>Open CityVia online before you travel and wait for the offline guide message to say the catalogue is ready. The basic catalogue, included guide cards and some resources may be available without a connection once stored by your browser.</p>
+<p>Maps, remote photographs, extra places, routes, timetables and fresh exchange rates may require internet. Cached data may be out of date. Do not rely on offline mode for real-time tickets, directions or availability.</p>
+</section>
+<section class="help-section card" id="en-privacy" aria-labelledby="en-privacy-title"><div class="help-number" aria-hidden="true">10</div><h2 id="en-privacy-title">Privacy, donations and support</h2>
+<p>GPS is optional: precise location is held in memory while the page is in use. Preferences and favourites are stored locally; clearing site data may delete them. External services needed for maps, photos and routes may process requested data. See the Privacy notice.</p>
+<p>CityVia is free and open source. “Donate” opens PayPal, and any contribution is entirely voluntary and unlocks no features. You can close the app whenever you want.</p>
+<p>To report an issue, suggest improvements or request support, contact Roberto Da Caprile. Include the city, place or screen and describe the problem; do not send health records or other sensitive data. For travel information, tickets and concessions, check with the operator directly. The source code is on GitHub under AGPL-3.0.</p>
+<div class="help-source"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of use</a><a href="/support.html">Support</a><a href="mailto:roberto.dacaprile@gmail.com">Contact Roberto</a><a href="https://github.com/robertodacaprile-pixel/CityVia" target="_blank" rel="noopener noreferrer">Source code and licence · AGPL-3.0</a></div>
+</section>
+</div></article>
+<article class="help-article" id="guide-de" lang="de" aria-labelledby="title-de" hidden>
+<section class="help-hero"><div class="help-lead"><span class="help-kicker">PRAKTISCHE ANLEITUNG</span><h1 id="title-de">So nutzt du CityVia</h1><p>Von der ersten Suche bis zur Reiseroute: Entdecke CityVia, den kostenlosen europäischen Reiseführer ohne Konto und In-App-Käufe.</p><a class="help-hero-link" href="/">CityVia öffnen <span aria-hidden="true">→</span></a></div><img src="/assets/europe-splash.svg" alt="" decoding="async" class="help-hero-art"></section>
+<nav class="help-contents card" aria-labelledby="contents-de"><h2 id="contents-de">In dieser Anleitung</h2><ol>
+<li><a href="#de-search">Stadt suchen und Titelbild entdecken</a></li>
+<li><a href="#de-gps">Mit GPS den nächstgelegenen Ort finden</a></li>
+<li><a href="#de-categories">Den Reiseführer entdecken</a></li>
+<li><a href="#de-currency">Preise und Währungen umrechnen</a></li>
+<li><a href="#de-route">Eine Route planen</a></li>
+<li><a href="#de-access">Preise und Barrierefreiheit prüfen</a></li>
+<li><a href="#de-favorites">Orte speichern und den Tag planen</a></li>
+<li><a href="#de-install">CityVia auf dem Handy installieren</a></li>
+<li><a href="#de-offline">Bei eingeschränkter Verbindung nutzen</a></li>
+<li><a href="#de-privacy">Datenschutz, Spenden und Support</a></li>
+</ol></nav><div class="help-grid">
+<section class="help-section card" id="de-search" aria-labelledby="de-search-title"><div class="help-number" aria-hidden="true">01</div><h2 id="de-search-title">Stadt suchen und Titelbild entdecken</h2>
+<ol class="help-steps"><li>Wähle ein Land aus oder behalte „Europa“ bei. Gib den Stadtnamen unter „Stadt suchen“ ein; versuche bei Bedarf die lokale Schreibweise, etwa Wien. Klicke auf „Suchen“ und wähle den richtigen Treffer anhand von Land und Region. Über die Schnellwahl erreichst du vorgeschlagene Städte.</li><li>Oben siehst du Name, Region oder Land, Einführung und Links. Wenn ein Titelbild verfügbar ist, zeigt es die ausgewählte Stadt. Das Motiv und der Link „Foto und Lizenz“ helfen bei der Überprüfung. Ist kein verifiziertes Bild vorhanden, erscheint ein neutraler Hintergrund mit Hinweis.</li></ol>
+</section>
+<section class="help-section card" id="de-gps" aria-labelledby="de-gps-title"><div class="help-number" aria-hidden="true">02</div><h2 id="de-gps-title">Mit GPS den nächstgelegenen Ort finden</h2>
+<p>Die automatische Standortbestimmung beim Start ist zunächst aktiviert. Der Browser fragt nach deiner Zustimmung; du kannst die Option jederzeit ausschalten. Mit „In meiner Nähe“ startest du eine manuelle Suche nach dem nächstgelegenen Ort im Katalog.</p>
+<p>Falls du den Zugriff verweigert hast, erlaube den Standort in den Website- oder Browsereinstellungen und versuche es erneut. Alternativ kannst du eine Stadt nach Namen suchen. Die Standortbestimmung kann ungenau sein oder ausfallen. „Mein Standort“ zentriert die Karte, sobald ein Standort ermittelt wurde.</p>
+</section>
+<section class="help-section card" id="de-categories" aria-labelledby="de-categories-title"><div class="help-number" aria-hidden="true">03</div><h2 id="de-categories-title">Den Reiseführer entdecken</h2>
+<p>Nutze die Register „Sehenswürdigkeiten“, „Aktivitäten“, „Spezialitäten“, „Günstig essen“, „Hotels“, „Parkplätze“, „ÖPNV &amp; Kontakte“ und „Favoriten“. Die Ortskarten enthalten Beschreibungen, Bilder, Quellen, verfügbare Preise und Wegbeschreibungen.</p>
+<p>Über „Orte in der Nähe laden“ werden, sofern verfügbar, weitere Karteninformationen ergänzt. Nutze Filter, um die Ergebnisse einzugrenzen. Menü, Buchungen, tatsächliche Verfügbarkeit und Hotelpreise überprüfst du über die Links der Anbieter. Umfang und Detailgrad variieren je nach Ort.</p>
+</section>
+<section class="help-section card" id="de-currency" aria-labelledby="de-currency-title"><div class="help-number" aria-hidden="true">04</div><h2 id="de-currency-title">Preise und Währungen umrechnen</h2>
+<p>Wähle im Währungsrechner die Landeswährung oder eine andere gewünschte Währung. Gib einen Betrag in Landeswährung oder Euro ein: Das andere Feld wird automatisch berechnet. Über „Kurse aktualisieren“ kannst du aktuelle Daten abrufen.</p>
+<p>Bei Preisen in anderen Währungen kann ein Gegenwert in EUR angezeigt werden. Prüfe das Datum des Referenzkurses und einen eventuellen Hinweis auf gespeicherte Daten. Die Umrechnung ist nur ein Richtwert, berücksichtigt keine Gebühren und entspricht nicht unbedingt dem Kurs deiner Bank.</p>
+</section>
+<section class="help-section card" id="de-route" aria-labelledby="de-route-title"><div class="help-number" aria-hidden="true">05</div><h2 id="de-route-title">Eine Route planen</h2>
+<ol class="help-steps"><li>Wähle auf einer Ortskarte „Route“, einen Ort im Zielmenü oder einen Punkt auf der Karte.</li><li>Lege den Start fest: „Stadtzentrum“, „GPS-Standort“ (Zugriff erlauben) oder „Kartenpunkt“ und tippe für den Start auf die Karte.</li><li>Wähle „Zu Fuß“, „Auto“ oder „ÖPNV“. Stelle Datum und Abfahrtszeit in der Ortszeit der Stadt ein und wähle „Route berechnen“. Kontrolliere Dauer, Entfernung, Haltestellen, eventuelle Umstiege und Fahrkartenangaben, sofern der Dienst diese liefert.</li></ol>
+<p>Fahrpreise, Fahrpläne und ÖPNV-Abdeckung können sich ändern. Wenn keine Route gefunden wird oder der Dienst ausfällt, nutze den angebotenen offiziellen Routenplaner oder den externen Navigator und prüfe die Angaben beim örtlichen Betreiber. Straßenrouten sind Schätzungen: Beachte Beschilderung, Einschränkungen und tatsächliche Bedingungen.</p>
+</section>
+<section class="help-section card" id="de-access" aria-labelledby="de-access-title"><div class="help-number" aria-hidden="true">06</div><h2 id="de-access-title">Preise und Barrierefreiheit prüfen</h2>
+<p>Unterscheide veröffentlichte Speisekartenpreise, geprüfte Preise und Richtwerte. Ein fehlender Preis bedeutet keinen kostenlosen Eintritt. Prüfe Datum und Quelle und bestätige Eintritt, Öffnungszeiten, Gedeck, Umwelt- und Zufahrtszonen sowie Parkgebühren.</p>
+<p>Der Europäische Behindertenausweis (EDC) ist nicht der Europäische Parkausweis für Menschen mit Behinderungen. Angaben zur Akzeptanz oder Vergünstigung betreffen veröffentlichte Informationen des jeweiligen Ortes. „Zu prüfen“ oder fehlende Angaben bedeuten keine Ablehnung. Erkundige dich beim Anbieter nach erforderlichen Nachweisen, Ermäßigungen für Begleitpersonen und Zugangsbedingungen.</p>
+<div class="help-source"><a href="https://ministrodisabilita.gov.it/en/european-disability-card-edc/where-to-use-it/" target="_blank" rel="noopener noreferrer">Italienische Vereinbarungen zum Behindertenausweis</a><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-disability-card-and-european-parking-card-persons-disabilities_en" target="_blank" rel="noopener noreferrer">Offizielle Informationen der Europäischen Union</a></div>
+</section>
+<section class="help-section card" id="de-favorites" aria-labelledby="de-favorites-title"><div class="help-number" aria-hidden="true">07</div><h2 id="de-favorites-title">Orte speichern und den Tag planen</h2>
+<p>Wähle auf einer Ortskarte „Speichern“. Der Ort erscheint unter „Favoriten“ und lässt sich über „Entfernen“ wieder löschen. Favoriten bleiben in diesem Browser oder Gerät; ein Konto ist nicht erforderlich.</p>
+<p>Wenn Koordinaten verfügbar sind, schlägt der Tagesplan eine ungefähre Reihenfolge der Stationen der Stadt vor. Du kannst Routen öffnen oder die Reiseroute als Textdatei exportieren. Die Entfernungen im Plan sind Luftlinienwerte; überprüfe die tatsächlichen Wege.</p>
+</section>
+<section class="help-section card" id="de-install" aria-labelledby="de-install-title"><div class="help-number" aria-hidden="true">08</div><h2 id="de-install-title">CityVia auf dem Handy installieren</h2>
+<p>iPhone und iPad: Öffne CityVia in Safari, tippe auf Teilen und wähle „Zum Home-Bildschirm“. Bestätige den Namen und, falls angeboten, die Option zum Öffnen als Web-App.</p>
+<p>Android: Öffne die Seite in Chrome, tippe auf das Drei-Punkte-Menü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“, sofern verfügbar. Du kannst auch „Installieren“ in der App probieren. Wird keine Installation angeboten, nutze CityVia weiter als Website.</p>
+</section>
+<section class="help-section card" id="de-offline" aria-labelledby="de-offline-title"><div class="help-number" aria-hidden="true">09</div><h2 id="de-offline-title">Bei eingeschränkter Verbindung nutzen</h2>
+<p>Öffne CityVia vor der Reise online und warte, bis die Meldung zur Offline-Anleitung bestätigt, dass der Katalog bereit ist. Der Basiskatalog, enthaltene Ortskarten und einige Ressourcen können ohne Internet verfügbar sein, sobald der Browser sie gespeichert hat.</p>
+<p>Karten, externe Fotos, zusätzliche Orte, Routen, Fahrpläne und aktuelle Wechselkurse können Internet erfordern. Gespeicherte Daten können veraltet sein. Verlasse dich offline nicht auf Echtzeitfahrkarten, Wegbeschreibungen oder Verfügbarkeit.</p>
+</section>
+<section class="help-section card" id="de-privacy" aria-labelledby="de-privacy-title"><div class="help-number" aria-hidden="true">10</div><h2 id="de-privacy-title">Datenschutz, Spenden und Support</h2>
+<p>GPS ist freiwillig: Der genaue Standort wird während der Seitennutzung im Speicher gehalten. Einstellungen und Favoriten werden lokal gespeichert; beim Löschen der Website-Daten können sie verloren gehen. Externe Dienste für Karten, Fotos und Routen können angefragte Daten verarbeiten. Lies dazu die Datenschutzerklärung.</p>
+<p>CityVia ist kostenlos und quelloffen. „Spenden“ öffnet PayPal; eine Spende ist völlig freiwillig und schaltet keine Funktionen frei. Du kannst die App jederzeit schließen.</p>
+<p>Bei Fehlern, Verbesserungsvorschlägen oder Supportfragen kontaktiere Roberto Da Caprile. Nenne Stadt, Ort oder Bildschirm und beschreibe das Problem; sende keine Gesundheitsunterlagen oder anderen sensiblen Daten. Reiseinformationen, Fahrkarten und Vergünstigungen bestätigst du direkt beim Anbieter. Der Quellcode steht auf GitHub unter AGPL-3.0.</p>
+<div class="help-source"><a href="/privacy.html">Datenschutz</a><a href="/terms.html">Nutzungsbedingungen</a><a href="/support.html">Support</a><a href="mailto:roberto.dacaprile@gmail.com">Roberto kontaktieren</a><a href="https://github.com/robertodacaprile-pixel/CityVia" target="_blank" rel="noopener noreferrer">Quellcode und Lizenz · AGPL-3.0</a></div>
+</section>
+</div></article>
+<article class="help-article" id="guide-es" lang="es" aria-labelledby="title-es" hidden>
+<section class="help-hero"><div class="help-lead"><span class="help-kicker">GUÍA PRÁCTICA</span><h1 id="title-es">Cómo usar CityVia</h1><p>Desde la primera búsqueda hasta tu itinerario: descubre CityVia, la guía turística europea gratuita, sin cuenta ni compras dentro de la aplicación.</p><a class="help-hero-link" href="/">Abrir CityVia <span aria-hidden="true">→</span></a></div><img src="/assets/europe-splash.svg" alt="" decoding="async" class="help-hero-art"></section>
+<nav class="help-contents card" aria-labelledby="contents-es"><h2 id="contents-es">En esta guía</h2><ol>
+<li><a href="#es-search">Busca una ciudad y descubre su portada</a></li>
+<li><a href="#es-gps">Encuentra la ciudad más cercana con el GPS</a></li>
+<li><a href="#es-categories">Explora la guía</a></li>
+<li><a href="#es-currency">Convierte precios y monedas</a></li>
+<li><a href="#es-route">Organiza tu ruta</a></li>
+<li><a href="#es-access">Comprueba precios y accesibilidad</a></li>
+<li><a href="#es-favorites">Guarda lugares y planifica el día</a></li>
+<li><a href="#es-install">Instala CityVia en el teléfono</a></li>
+<li><a href="#es-offline">Usa la guía con conexión limitada</a></li>
+<li><a href="#es-privacy">Privacidad, donaciones y asistencia</a></li>
+</ol></nav><div class="help-grid">
+<section class="help-section card" id="es-search" aria-labelledby="es-search-title"><div class="help-number" aria-hidden="true">01</div><h2 id="es-search-title">Busca una ciudad y descubre su portada</h2>
+<ol class="help-steps"><li>Selecciona un país o deja el filtro en “Europa”. Introduce el nombre de la ciudad en el buscador; también puedes probar su nombre local, por ejemplo Wien para Viena. Pulsa “Buscar” y selecciona el resultado correcto, comprobando el país y la zona. Los botones rápidos te llevan a ciudades propuestas.</li><li>La ficha superior muestra el nombre, región o país, introducción y enlaces. Cuando está disponible, la foto de portada muestra la ciudad seleccionada; el tema y el enlace “Foto y licencia” ayudan a verificarla. Si no hay una imagen verificada, aparece un fondo neutro con un aviso.</li></ol>
+</section>
+<section class="help-section card" id="es-gps" aria-labelledby="es-gps-title"><div class="help-number" aria-hidden="true">02</div><h2 id="es-gps-title">Encuentra la ciudad más cercana con el GPS</h2>
+<p>“Ubicación automática al iniciar” está activada inicialmente. El navegador pide permiso y puedes desactivar esa opción en cualquier momento. “Cerca de mí” inicia una búsqueda manual e intenta localizar la población más próxima del catálogo.</p>
+<p>Si has denegado el acceso, permite la ubicación en la configuración del sitio o del navegador y vuelve a intentarlo; si lo prefieres, busca una ciudad por nombre. La ubicación puede ser imprecisa o no estar disponible. El botón “Mi ubicación” en el mapa permite centrarlo una vez detectada la posición.</p>
+</section>
+<section class="help-section card" id="es-categories" aria-labelledby="es-categories-title"><div class="help-number" aria-hidden="true">03</div><h2 id="es-categories-title">Explora la guía</h2>
+<p>Utiliza las pestañas “Monumentos”, “Qué hacer”, “Gastronomía”, “Dónde comer”, “Hoteles”, “Aparcamiento”, “Transporte y contactos” y “Favoritos”. Las fichas de lugares ofrecen descripciones, imágenes, fuentes, precios disponibles e indicaciones.</p>
+<p>“Cargar lugares cercanos” añade puntos de interés cartográficos cuando están disponibles; los filtros ayudan a reducir los resultados. Consulta los enlaces de los establecimientos para verificar menús, reservas, disponibilidad real y tarifas de alojamiento. La cobertura y el nivel de detalle dependen del lugar.</p>
+</section>
+<section class="help-section card" id="es-currency" aria-labelledby="es-currency-title"><div class="help-number" aria-hidden="true">04</div><h2 id="es-currency-title">Convierte precios y monedas</h2>
+<p>Elige la moneda local u otra que te interese en el conversor. Introduce un importe en moneda local o en euros: el otro campo se calcula automáticamente. “Actualizar cambio” solicita datos recientes.</p>
+<p>Los precios en otras monedas pueden mostrar también su equivalente en EUR. Comprueba la fecha del tipo de referencia y cualquier aviso de datos guardados. La conversión es orientativa, no incluye comisiones ni garantiza el tipo de cambio de tu banco.</p>
+</section>
+<section class="help-section card" id="es-route" aria-labelledby="es-route-title"><div class="help-number" aria-hidden="true">05</div><h2 id="es-route-title">Organiza tu ruta</h2>
+<ol class="help-steps"><li>Pulsa “Ruta” en la ficha de un lugar, elige un destino en el menú o toca un punto del mapa.</li><li>Establece el origen: “Centro”, “Posición GPS” (permite el acceso) o “Punto en el mapa” y toca el mapa para elegir el inicio.</li><li>Selecciona “A pie”, “Coche” o “Transporte”. Establece fecha y hora de salida en la hora local de la ciudad y pulsa “Calcular ruta”. Comprueba duración, distancia, paradas, posibles transbordos y billetes cuando el servicio los facilite.</li></ol>
+<p>Las tarifas, horarios y cobertura del transporte público pueden cambiar. Si no se encuentra una ruta o el servicio no responde, utiliza el planificador oficial disponible o el navegador externo y confirma con el operador local. Las rutas por carretera son estimaciones: respeta las señales, restricciones y condiciones reales.</p>
+</section>
+<section class="help-section card" id="es-access" aria-labelledby="es-access-title"><div class="help-number" aria-hidden="true">06</div><h2 id="es-access-title">Comprueba precios y accesibilidad</h2>
+<p>Distingue un precio de menú publicado, un precio verificado y una estimación orientativa; si falta un precio no significa que la entrada sea gratuita. Comprueba la fecha y la fuente, y confirma billetes, horarios, cubiertos, zonas de acceso restringido y aparcamientos.</p>
+<p>La Tarjeta Europea de Discapacidad (EDC) no es la tarjeta europea de estacionamiento para personas con discapacidad. Una indicación de aceptación o descuento se refiere a información publicada para ese lugar. “Por confirmar” o la ausencia del dato no significan rechazo. Confirma los documentos requeridos, posibles beneficios para acompañantes y condiciones de acceso con el establecimiento.</p>
+<div class="help-source"><a href="https://ministrodisabilita.gov.it/en/european-disability-card-edc/where-to-use-it/" target="_blank" rel="noopener noreferrer">Convenios italianos de la Tarjeta de Discapacidad</a><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-disability-card-and-european-parking-card-persons-disabilities_en" target="_blank" rel="noopener noreferrer">Información oficial de la Unión Europea</a></div>
+</section>
+<section class="help-section card" id="es-favorites" aria-labelledby="es-favorites-title"><div class="help-number" aria-hidden="true">07</div><h2 id="es-favorites-title">Guarda lugares y planifica el día</h2>
+<p>Pulsa “Guardar” en un lugar para encontrarlo en “Favoritos”. Puedes eliminarlo con “Quitar”. Tus favoritos se guardan en este navegador o dispositivo, sin necesidad de cuenta.</p>
+<p>Cuando hay coordenadas disponibles, el plan del día propone un orden aproximado de lugares de la ciudad. Puedes abrir rutas o exportar el itinerario como archivo de texto. Las distancias del plan son estimaciones en línea recta: comprueba los recorridos reales.</p>
+</section>
+<section class="help-section card" id="es-install" aria-labelledby="es-install-title"><div class="help-number" aria-hidden="true">08</div><h2 id="es-install-title">Instala CityVia en el teléfono</h2>
+<p>iPhone y iPad: abre CityVia en Safari, pulsa Compartir y elige “Añadir a pantalla de inicio”. Confirma el nombre y, si aparece, la opción de abrirla como aplicación web.</p>
+<p>Android: abre la web en Chrome, toca el menú de tres puntos y elige “Instalar aplicación” o “Añadir a pantalla de inicio”, si está disponible. También puedes probar el botón de instalación de CityVia. Si tu navegador no ofrece instalarla, sigue utilizándola desde la web.</p>
+</section>
+<section class="help-section card" id="es-offline" aria-labelledby="es-offline-title"><div class="help-number" aria-hidden="true">09</div><h2 id="es-offline-title">Usa la guía con conexión limitada</h2>
+<p>Abre CityVia con Internet antes de viajar y espera a que el mensaje de la guía sin conexión indique que el catálogo está preparado. El catálogo básico, las fichas incluidas y algunos recursos pueden estar disponibles sin conexión una vez almacenados por el navegador.</p>
+<p>Los mapas, fotos remotas, lugares adicionales, rutas, horarios y tipos de cambio actualizados pueden requerir Internet. Los datos guardados pueden estar desactualizados. No dependas del modo sin conexión para billetes, indicaciones o disponibilidad en tiempo real.</p>
+</section>
+<section class="help-section card" id="es-privacy" aria-labelledby="es-privacy-title"><div class="help-number" aria-hidden="true">10</div><h2 id="es-privacy-title">Privacidad, donaciones y asistencia</h2>
+<p>El GPS es opcional: la ubicación precisa se mantiene en memoria mientras se utiliza la página. Las preferencias y los favoritos se guardan localmente; al borrar los datos del sitio puedes perderlos. Los servicios externos necesarios para mapas, fotos y rutas pueden tratar los datos solicitados; consulta el aviso de privacidad.</p>
+<p>CityVia es gratuita y de código abierto. “Donar” abre PayPal; cualquier contribución es totalmente voluntaria y no desbloquea funciones. Puedes cerrar la aplicación cuando quieras.</p>
+<p>Para informar de un error, proponer mejoras o pedir asistencia, contacta con Roberto Da Caprile. Indica ciudad, lugar o pantalla y describe el problema; no envíes documentos sanitarios ni datos sensibles. Consulta directamente al operador para información de viaje, billetes y descuentos. El código fuente está en GitHub con licencia AGPL-3.0.</p>
+<div class="help-source"><a href="/privacy.html">Privacidad</a><a href="/terms.html">Condiciones de uso</a><a href="/support.html">Asistencia</a><a href="mailto:roberto.dacaprile@gmail.com">Contactar con Roberto</a><a href="https://github.com/robertodacaprile-pixel/CityVia" target="_blank" rel="noopener noreferrer">Código fuente y licencia · AGPL-3.0</a></div>
+</section>
+</div></article>
+<article class="help-article" id="guide-fr" lang="fr" aria-labelledby="title-fr" hidden>
+<section class="help-hero"><div class="help-lead"><span class="help-kicker">GUIDE PRATIQUE</span><h1 id="title-fr">Comment utiliser CityVia</h1><p>De ta première recherche à ton itinéraire : découvre CityVia, le guide touristique européen gratuit, sans compte ni achats intégrés.</p><a class="help-hero-link" href="/">Ouvrir CityVia <span aria-hidden="true">→</span></a></div><img src="/assets/europe-splash.svg" alt="" decoding="async" class="help-hero-art"></section>
+<nav class="help-contents card" aria-labelledby="contents-fr"><h2 id="contents-fr">Dans ce guide</h2><ol>
+<li><a href="#fr-search">Cherche une ville et découvre sa couverture</a></li>
+<li><a href="#fr-gps">Trouve la ville la plus proche grâce au GPS</a></li>
+<li><a href="#fr-categories">Explore le guide</a></li>
+<li><a href="#fr-currency">Convertis les prix et les devises</a></li>
+<li><a href="#fr-route">Organise un itinéraire</a></li>
+<li><a href="#fr-access">Vérifie prix et accessibilité</a></li>
+<li><a href="#fr-favorites">Enregistre des lieux et prépare ta journée</a></li>
+<li><a href="#fr-install">Installe CityVia sur ton téléphone</a></li>
+<li><a href="#fr-offline">Utilise le guide avec une connexion limitée</a></li>
+<li><a href="#fr-privacy">Confidentialité, dons et assistance</a></li>
+</ol></nav><div class="help-grid">
+<section class="help-section card" id="fr-search" aria-labelledby="fr-search-title"><div class="help-number" aria-hidden="true">01</div><h2 id="fr-search-title">Cherche une ville et découvre sa couverture</h2>
+<ol class="help-steps"><li>Sélectionne un pays ou laisse le filtre sur « Europe ». Saisis le nom de la ville dans le champ de recherche ; essaie aussi son nom local, comme Wien pour Vienne. Appuie sur « Chercher » puis choisis le bon résultat en vérifiant le pays et la région. Les raccourcis ouvrent les villes proposées.</li><li>La fiche du haut affiche le nom, la région ou le pays, une introduction et des liens. Lorsqu’elle est disponible, la photo de couverture représente la ville sélectionnée ; le sujet et le lien « Photo et licence » permettent de la vérifier. Sinon, un fond neutre et un avis indiquent qu’aucune photo vérifiée n’est disponible.</li></ol>
+</section>
+<section class="help-section card" id="fr-gps" aria-labelledby="fr-gps-title"><div class="help-number" aria-hidden="true">02</div><h2 id="fr-gps-title">Trouve la ville la plus proche grâce au GPS</h2>
+<p>La localisation automatique au démarrage est activée initialement. Le navigateur demande ton accord et tu peux désactiver cette option à tout moment. Le bouton « Près de moi » lance une recherche manuelle et tente de trouver le lieu le plus proche dans le catalogue.</p>
+<p>Si tu as refusé l’accès, autorise la localisation dans les paramètres du site ou du navigateur et réessaie ; sinon recherche une ville par son nom. La localisation peut être imprécise ou indisponible. Le bouton « Ma position » sur la carte la recentre une fois la position obtenue.</p>
+</section>
+<section class="help-section card" id="fr-categories" aria-labelledby="fr-categories-title"><div class="help-number" aria-hidden="true">03</div><h2 id="fr-categories-title">Explore le guide</h2>
+<p>Utilise les onglets « Monuments », « Activités », « Gastronomie », « Où manger », « Hôtels », « Stationnement », « Transports et contacts » et « Favoris ». Les fiches de lieux contiennent descriptions, images, sources, prix disponibles et indications.</p>
+<p>« Charger les lieux proches » ajoute des points d’intérêt cartographiques lorsque c’est possible ; les filtres aident à affiner les résultats. Suis les liens des établissements pour vérifier menus, réservations, disponibilité réelle et tarifs des hôtels. La couverture et le niveau de détail varient selon le lieu.</p>
+</section>
+<section class="help-section card" id="fr-currency" aria-labelledby="fr-currency-title"><div class="help-number" aria-hidden="true">04</div><h2 id="fr-currency-title">Convertis les prix et les devises</h2>
+<p>Choisis la monnaie locale ou celle qui t’intéresse dans le convertisseur. Saisis un montant en monnaie locale ou en euros : l’autre champ se calcule automatiquement. « Actualiser les taux » demande des données récentes.</p>
+<p>Pour les prix en monnaies étrangères, un équivalent en EUR peut aussi apparaître. Vérifie la date du taux de référence et toute indication de données mises en cache. La conversion est indicative, sans frais, et ne garantit pas le taux appliqué par ta banque.</p>
+</section>
+<section class="help-section card" id="fr-route" aria-labelledby="fr-route-title"><div class="help-number" aria-hidden="true">05</div><h2 id="fr-route-title">Organise un itinéraire</h2>
+<ol class="help-steps"><li>Appuie sur « Itinéraire » dans la fiche d’un lieu, choisis une destination dans le menu ou touche un point sur la carte.</li><li>Définis le départ : « Centre-ville », « Position GPS » (autorise l’accès) ou « Point sur la carte », puis sélectionne le point de départ sur la carte.</li><li>Choisis « À pied », « Voiture » ou « Transports ». Indique la date et l’heure de départ dans le fuseau horaire local de la ville, puis appuie sur « Calculer l’itinéraire ». Vérifie durée, distance, arrêts, éventuelles correspondances et billets lorsque le service les fournit.</li></ol>
+<p>Tarifs, horaires et couverture des transports peuvent changer. Si aucun trajet n’est trouvé ou si le service ne répond pas, utilise le planificateur officiel proposé ou la navigation externe, et vérifie auprès de l’opérateur local. Les trajets routiers sont des estimations : respecte la signalisation, les restrictions et les conditions réelles.</p>
+</section>
+<section class="help-section card" id="fr-access" aria-labelledby="fr-access-title"><div class="help-number" aria-hidden="true">06</div><h2 id="fr-access-title">Vérifie prix et accessibilité</h2>
+<p>Distingue un prix publié sur un menu, un prix vérifié et une estimation indicative ; l’absence de prix ne signifie pas que l’entrée est gratuite. Vérifie la date et la source, puis confirme billets, horaires, frais de couvert, zones à circulation limitée et stationnement.</p>
+<p>La carte européenne du handicap (EDC) n’est pas la carte européenne de stationnement pour personnes handicapées. Une mention d’acceptation ou de réduction correspond aux informations publiées pour le lieu ; « à vérifier » ou une information manquante ne signifient pas un refus. Confirme les justificatifs demandés, les éventuels avantages pour un accompagnateur et les conditions d’accès auprès de l’établissement.</p>
+<div class="help-source"><a href="https://ministrodisabilita.gov.it/en/european-disability-card-edc/where-to-use-it/" target="_blank" rel="noopener noreferrer">Conventions italiennes relatives à la carte du handicap</a><a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-disability-card-and-european-parking-card-persons-disabilities_en" target="_blank" rel="noopener noreferrer">Informations officielles de l’Union européenne</a></div>
+</section>
+<section class="help-section card" id="fr-favorites" aria-labelledby="fr-favorites-title"><div class="help-number" aria-hidden="true">07</div><h2 id="fr-favorites-title">Enregistre des lieux et prépare ta journée</h2>
+<p>Appuie sur « Enregistrer » dans la fiche d’un lieu : tu le retrouves dans les « Favoris ». Tu peux ensuite utiliser « Retirer ». Tes favoris restent dans ce navigateur ou appareil, sans compte.</p>
+<p>Lorsque les coordonnées sont disponibles, le programme de la journée propose un ordre approximatif des étapes dans la ville. Tu peux ouvrir les itinéraires ou exporter le parcours dans un fichier texte. Les distances sont estimées à vol d’oiseau : vérifie les trajets réels.</p>
+</section>
+<section class="help-section card" id="fr-install" aria-labelledby="fr-install-title"><div class="help-number" aria-hidden="true">08</div><h2 id="fr-install-title">Installe CityVia sur ton téléphone</h2>
+<p>iPhone et iPad : ouvre CityVia dans Safari, appuie sur Partager et choisis « Sur l’écran d’accueil ». Confirme le nom et, si elle est proposée, l’option pour ouvrir comme application web.</p>
+<p>Android : ouvre la page dans Chrome, touche le menu à trois points et choisis « Installer l’application » ou « Ajouter à l’écran d’accueil », si disponible. Tu peux aussi essayer le bouton d’installation de CityVia. Si ton navigateur ne propose pas l’installation, continue à utiliser CityVia depuis le site.</p>
+</section>
+<section class="help-section card" id="fr-offline" aria-labelledby="fr-offline-title"><div class="help-number" aria-hidden="true">09</div><h2 id="fr-offline-title">Utilise le guide avec une connexion limitée</h2>
+<p>Ouvre CityVia en ligne avant de partir et attends que le message relatif au guide hors connexion confirme que le catalogue est prêt. Le catalogue de base, les fiches incluses et certaines ressources peuvent être disponibles sans connexion une fois enregistrés par le navigateur.</p>
+<p>Cartes, photos distantes, lieux supplémentaires, itinéraires, horaires et taux de change actualisés peuvent nécessiter Internet. Les données enregistrées peuvent être périmées. Ne compte pas sur le mode hors connexion pour les billets, la navigation ou les disponibilités en temps réel.</p>
+</section>
+<section class="help-section card" id="fr-privacy" aria-labelledby="fr-privacy-title"><div class="help-number" aria-hidden="true">10</div><h2 id="fr-privacy-title">Confidentialité, dons et assistance</h2>
+<p>Le GPS est facultatif : la position précise reste en mémoire pendant l’utilisation de la page. Préférences et favoris sont stockés localement ; effacer les données du site peut les supprimer. Les services externes nécessaires aux cartes, photos et itinéraires peuvent traiter les données demandées ; consulte l’avis de confidentialité.</p>
+<p>CityVia est gratuite et open source. Le bouton de don ouvre PayPal ; toute contribution est entièrement volontaire et ne débloque aucune fonction. Tu peux fermer l’application quand tu veux.</p>
+<p>Pour signaler une erreur, suggérer une amélioration ou demander de l’aide, contacte Roberto Da Caprile. Indique la ville, le lieu ou l’écran et décris le problème ; ne transmets pas de documents de santé ni d’autres données sensibles. Pour informations de voyage, billets et réductions, vérifie directement auprès de l’opérateur. Le code source est disponible sur GitHub sous licence AGPL-3.0.</p>
+<div class="help-source"><a href="/privacy.html">Confidentialité</a><a href="/terms.html">Conditions d’utilisation</a><a href="/support.html">Assistance</a><a href="mailto:roberto.dacaprile@gmail.com">Contacter Roberto</a><a href="https://github.com/robertodacaprile-pixel/CityVia" target="_blank" rel="noopener noreferrer">Code source et licence · AGPL-3.0</a></div>
+</section>
+</div></article>
+</main>
+<footer class="help-footer"><strong>CityVia</strong><span>© Roberto Da Caprile · <a href="https://github.com/robertodacaprile-pixel/CityVia" target="_blank" rel="noopener noreferrer">AGPL-3.0</a></span><a href="mailto:roberto.dacaprile@gmail.com">roberto.dacaprile@gmail.com</a></footer>
+<script>
+'use strict';
+const helpCopy={"it":{"title":"Come usare CityVia","app":"Apri CityVia","privacy":"Privacy","terms":"Termini d’uso","support":"Assistenza","language":"Lingua","skip":"Vai alla guida","contents":"In questa guida","source":"Fonte e licenza del codice","contact":"Contatta Roberto"},"en":{"title":"How to use CityVia","app":"Open CityVia","privacy":"Privacy","terms":"Terms of use","support":"Support","language":"Language","skip":"Skip to the guide","contents":"In this guide","source":"Source code and licence","contact":"Contact Roberto"},"de":{"title":"So nutzt du CityVia","app":"CityVia öffnen","privacy":"Datenschutz","terms":"Nutzungsbedingungen","support":"Support","language":"Sprache","skip":"Zur Anleitung springen","contents":"In dieser Anleitung","source":"Quellcode und Lizenz","contact":"Roberto kontaktieren"},"es":{"title":"Cómo usar CityVia","app":"Abrir CityVia","privacy":"Privacidad","terms":"Condiciones de uso","support":"Asistencia","language":"Idioma","skip":"Ir a la guía","contents":"En esta guía","source":"Código fuente y licencia","contact":"Contactar con Roberto"},"fr":{"title":"Comment utiliser CityVia","app":"Ouvrir CityVia","privacy":"Confidentialité","terms":"Conditions d’utilisation","support":"Assistance","language":"Langue","skip":"Aller au guide","contents":"Dans ce guide","source":"Code source et licence","contact":"Contacter Roberto"}};
+const helpSelector=document.getElementById('help-lang');
+function supportedLanguage(raw){const code=String(raw||'').trim().toLowerCase().split(/[-_]/)[0];return Object.prototype.hasOwnProperty.call(helpCopy,code)?code:null;}
+function rememberedLanguage(){try{return supportedLanguage(localStorage.getItem('cityvia-lang'))}catch{return null}}
+function browserHelpLanguage(){for(const value of (navigator.languages?.length?navigator.languages:[navigator.language])){const code=supportedLanguage(value);if(code)return code;}return 'it';}
+function showHelpLanguage(code,{remember=false,updateUrl=false}={}){code=supportedLanguage(code)||'it';const c=helpCopy[code];document.documentElement.lang=code;document.title=c.title+' – CityVia';helpSelector.value=code;
+for(const article of document.querySelectorAll('.help-article')){article.hidden=article.id!=='guide-'+code;}
+for(const el of document.querySelectorAll('[data-copy]')){const value=c[el.dataset.copy];if(value)el.textContent=value;}
+if(remember){try{localStorage.setItem('cityvia-lang',code)}catch{}}
+if(updateUrl){try{const url=new URL(location.href);url.searchParams.set('lang',code);const anchor=url.hash.slice(1).match(/^(it|en|de|es|fr)-(.+)$/);if(anchor&&document.getElementById(code+'-'+anchor[2]))url.hash=code+'-'+anchor[2];else if(url.hash&&url.hash!=='#help-main')url.hash='';history.replaceState(null,'',url);}catch{}}
+}
+let queryCode=null;try{queryCode=supportedLanguage(new URLSearchParams(location.search).get('lang'))}catch{}
+showHelpLanguage(queryCode||rememberedLanguage()||browserHelpLanguage(),{remember:!!queryCode});
+helpSelector.addEventListener('change',()=>showHelpLanguage(helpSelector.value,{remember:true,updateUrl:true}));
+</script></body></html>
